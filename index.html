@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- RESERVADO: nome da empresa no título, na descrição e no rodapé; endereço canônico com o domínio novo. -->
+<title>Sites, sistemas, aplicativos e automações sob encomenda</title>
+<meta name="description" content="Desenvolvimento sob encomenda de sites, sistemas web, aplicativos Android e automações para empresas. Orçamento pelo WhatsApp.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- CSP: além do 'self', libera só o que o Meta Pixel usa.
+     script-src connect.facebook.net: o script do pixel e a configuração dele.
+     img-src www.facebook.com: o envio dos eventos (PageView e Lead), que sai como imagem.
+     connect-src www.facebook.com: o mesmo envio, quando o evento fica grande demais para imagem (sendBeacon).
+     Ficam de fora form-action e frame-src, que o pixel só usa em navegador sem sendBeacon. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.facebook.com; connect-src https://www.facebook.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sites, sistemas, aplicativos e automações sob encomenda">
+<meta property="og:description" content="Desenvolvimento sob encomenda de sites, sistemas web, aplicativos Android e automações para empresas. Orçamento pelo WhatsApp.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1614'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%233ECF8E'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+  :root {
+    --bg: #0F1614;
+    --bg-alt: #1C2622;
+    --fg: #F5F3EE;
+    --fg-muted: #8B8378;
+    --accent: #3ECF8E;
+    --border: #2A3530;
+    --reservado: #E0A84A;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--fg); font-family: 'Public Sans', sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+  a { color: inherit; }
+  h1, h2, .marca { font-family: 'Fraunces', serif; font-weight: 500; }
+  [id] { scroll-margin-top: 72px; }
+
+  /* Espaço reservado: some antes de publicar (buscar RESERVADO) */
+  .reservado { display: inline-block; border: 1px dashed var(--reservado); color: var(--reservado); border-radius: 4px; padding: 1px 6px; font-family: 'Space Mono', monospace; font-size: 0.78rem; font-weight: 400; line-height: 1.5; }
+
+  /* Selo "Em breve" */
+  .selo { display: inline-block; font-family: 'Public Sans', sans-serif; font-size: 0.68rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--bg); background: var(--fg-muted); border-radius: 999px; padding: 1px 8px; vertical-align: middle; }
+
+  /* TOPO: as duas empresas, como abas */
+  nav.top { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); }
+  nav.top .wrap { display: flex; align-items: stretch; justify-content: space-between; gap: 10px; }
+  .empresas { display: flex; align-items: stretch; gap: 4px; min-width: 0; }
+  .empresa { display: flex; align-items: center; gap: 8px; padding: 14px 10px 12px; border-bottom: 2px solid transparent; text-decoration: none; font-family: 'Fraunces', serif; font-size: 1.02rem; white-space: nowrap; }
+  .empresa:first-child { padding-left: 0; }
+  .empresa.ativa { border-bottom-color: var(--accent); }
+  .empresa.em-breve { color: var(--fg-muted); cursor: default; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; line-height: 1.15; padding-top: 10px; padding-bottom: 8px; }
+  .empresa .aviso-aba { font-family: 'Public Sans', sans-serif; font-size: 0.62rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  nav.top .link-orcamento { align-self: center; font-size: 0.88rem; color: #0F1614; background: var(--accent); text-decoration: none; font-weight: 600; white-space: nowrap; padding: 7px 12px; border-radius: 6px; }
+  @media (max-width: 400px) { .empresa { font-size: 0.95rem; padding-left: 6px; padding-right: 6px; } nav.top .link-orcamento { padding: 7px 10px; } }
+
+  /* TÍTULO */
+  .hero { padding: 52px 0 44px; border-bottom: 1px solid var(--border); }
+  .tag { font-size: 0.8rem; letter-spacing: .06em; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+  .hero h1 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.15; max-width: 18ch; }
+  .hero p { margin-top: 18px; font-size: 1.08rem; color: var(--fg-muted); max-width: 46ch; }
+  .acoes-hero { margin-top: 26px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-block; background: var(--accent); color: #0F1614; font-weight: 600; font-size: 1rem; padding: 13px 22px; border-radius: 6px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
+  .btn.secundario { background: none; color: var(--fg); border: 1px solid var(--border); }
+
+  /* SEÇÕES */
+  section.bloco { padding: 44px 0; border-bottom: 1px solid var(--border); }
+  section.bloco h2 { font-size: clamp(1.5rem, 5vw, 2rem); margin-bottom: 12px; }
+  .lede { color: var(--fg-muted); font-size: 1.02rem; max-width: 54ch; }
+  .nota { margin-top: 14px; font-size: 0.8rem; color: var(--fg-muted); }
+
+  .grade { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
+  @media (min-width: 640px) { .grade { grid-template-columns: 1fr 1fr; } }
+  .cartao { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+  .cartao .t { font-family: 'Fraunces', serif; font-size: 1.12rem; margin-bottom: 4px; }
+  .cartao .rotulo { font-size: 0.78rem; letter-spacing: .06em; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+  .cartao p { font-size: 0.95rem; color: var(--fg-muted); }
+  .cartao .ex { margin-top: 10px; font-size: 0.88rem; color: var(--fg-muted); }
+  .cartao .ex a, .cartao .link { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .cartao .link { display: inline-block; margin-top: 12px; font-size: 0.95rem; }
+  .midia img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 12px; }
+
+  /* PARCERIA */
+  .parceria h2 .selo { margin-left: 8px; }
+  .parceria .cartao { margin-top: 18px; }
+
+  /* COMO FUNCIONA */
+  .passos { list-style: none; counter-reset: passo; display: grid; gap: 14px; margin-top: 18px; }
+  .passos li { counter-increment: passo; position: relative; padding-left: 44px; font-size: 1rem; }
+  .passos li::before { content: counter(passo); position: absolute; left: 0; top: -2px; width: 30px; height: 30px; border-radius: 50%; background: var(--bg-alt); border: 1px solid var(--border); color: var(--accent); font-weight: 600; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+
+  /* FORMULÁRIO */
+  form { margin-top: 20px; display: grid; gap: 18px; }
+  label.campo { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
+  input[type=text] { font: inherit; font-size: 16px; font-weight: 400; color: var(--fg); background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; min-height: 48px; width: 100%; }
+  input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
+  fieldset { border: 0; display: grid; gap: 8px; }
+  legend { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+  .opcao { display: flex; align-items: center; gap: 12px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; min-height: 52px; cursor: pointer; }
+  .opcao input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+  .opcao:has(input:checked) { border-color: var(--accent); }
+  form .btn { width: 100%; min-height: 52px; }
+  .aviso-form { font-size: 0.85rem; color: var(--fg-muted); }
+  .aviso-form a { color: var(--accent); }
+  .erro-form { font-size: 0.9rem; color: #F08A7E; }
+  .erro-form:empty { display: none; }
+
+  /* PRIVACIDADE */
+  .privacidade p { font-size: 0.92rem; color: var(--fg-muted); max-width: 60ch; margin-bottom: 12px; }
+  .link-botao { background: none; border: 0; color: var(--accent); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline; }
+
+  /* RODAPÉ: as duas empresas */
+  footer { padding: 40px 0 120px; }
+  footer .grade { margin-top: 0; }
+  footer .cartao { background: none; }
+  footer .marca { font-size: 1.15rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+  footer .links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: 0.92rem; }
+  footer .links a { text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px; }
+
+  /* AVISO DE COOKIES (só aparece quando o pixel está configurado) */
+  .cookies { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg-alt); border-top: 1px solid var(--border); padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); z-index: 10; }
+  .cookies[hidden] { display: none; }
+  .cookies .wrap { padding: 0; display: grid; gap: 10px; }
+  .cookies p { font-size: 0.88rem; color: var(--fg); }
+  .cookies p a { color: var(--accent); }
+  .cookies .acoes { display: flex; gap: 10px; }
+  .cookies .acoes button { flex: 1; min-height: 44px; font: inherit; font-weight: 600; font-size: 0.92rem; border-radius: 6px; cursor: pointer; }
+  .cookies .aceitar { background: var(--accent); color: #0F1614; border: 0; }
+  .cookies .recusar { background: none; color: var(--fg); border: 1px solid var(--border); }
+  @media (min-width: 640px) { .cookies .wrap { grid-template-columns: 1fr auto; align-items: center; } .cookies .acoes button { flex: none; padding: 0 18px; } }
+</style>
+<script src="/js/orcamento.js" defer></script>
+</head>
+<body>
+
+<nav class="top" aria-label="Empresas">
+  <div class="wrap">
+    <div class="empresas">
+      <a class="empresa ativa" href="/" aria-current="page"><span class="reservado">NOME RESERVADO</span></a>
+      <!-- Quando o site da Hype Lab estiver no ar, vira link para o domínio dela. -->
+      <span class="empresa em-breve" aria-disabled="true">Hype Lab <span class="aviso-aba">Em breve</span></span>
+    </div>
+    <a class="link-orcamento" href="#orcamento">Orçamento</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="tag">DESENVOLVIMENTO SOB ENCOMENDA</div>
+    <h1>Sites, sistemas, aplicativos e automações para empresas</h1>
+    <p>Cada projeto é criado para o negócio do cliente. O orçamento é feito pelo WhatsApp.</p>
+    <div class="acoes-hero">
+      <a class="btn" href="#orcamento">Pedir orçamento</a>
+      <a class="btn secundario" href="#trabalhos">Ver trabalhos</a>
+    </div>
+  </section>
+
+  <section class="bloco" id="servicos">
+    <h2>Serviços</h2>
+    <div class="grade">
+      <div class="cartao">
+        <div class="t">Sites</div>
+        <p>Sites de apresentação para empresas e páginas de venda de produtos.</p>
+        <div class="ex">Exemplo: este site</div>
+      </div>
+      <div class="cartao">
+        <div class="t">Sistemas web</div>
+        <p>Sistemas acessados pelo navegador, no computador e no celular, com login de usuários e banco de dados.</p>
+        <div class="ex">Exemplo: <a href="#trabalhos">Closet</a></div>
+      </div>
+      <div class="cartao">
+        <div class="t">Aplicativos Android</div>
+        <p>Aplicativos para celular, com publicação na Google Play.</p>
+        <div class="ex">Exemplo: <a href="#trabalhos">Prato Nutri</a></div>
+      </div>
+      <div class="cartao">
+        <div class="t">Automações</div>
+        <p>Programas para Windows que fazem tarefas repetitivas, como o envio de mensagens pelo WhatsApp.</p>
+        <div class="ex">Exemplo: <a href="#trabalhos">WhatsRobô</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bloco" id="trabalhos">
+    <h2>Trabalhos</h2>
+    <div class="grade">
+      <div class="cartao">
+        <div class="midia"><img src="/img/closet-painel.webp" width="1366" height="768" loading="lazy" alt="Painel do Closet com estoque, vendas do mês e alerta de estoque baixo"></div>
+        <div class="rotulo">SISTEMA WEB</div>
+        <div class="t">Closet</div>
+        <p>Sistema para lojas de roupas, com estoque por tamanho e cor, vendas, provisórias e relatórios.</p>
+        <a class="link" href="https://thekaoz.github.io/closet/" target="_blank" rel="noopener">Ver o Closet →</a>
+      </div>
+      <div class="cartao">
+        <div class="midia"><img src="/img/whatsrobo-disparo.webp" width="1366" height="768" loading="lazy" alt="Tela de disparo do WhatsRobô com contatos selecionados e templates em rodízio"></div>
+        <div class="rotulo">AUTOMAÇÃO</div>
+        <div class="t">WhatsRobô</div>
+        <p>Programa para Windows que envia mensagens pelo WhatsApp para listas de contatos, com intervalo aleatório entre os envios.</p>
+        <a class="link" href="https://thekaoz.github.io/whatsrobo/" target="_blank" rel="noopener">Ver o WhatsRobô →</a>
+      </div>
+      <div class="cartao">
+        <div class="rotulo">APLICATIVO ANDROID</div>
+        <div class="t">Prato Nutri</div>
+        <p>Aplicativo com tabela nutricional de mais de 7 mil alimentos e registro das refeições do dia. Gratuito na Google Play.</p>
+        <a class="link" href="https://thekaoz.github.io/prato-nutri/" target="_blank" rel="noopener">Ver o Prato Nutri →</a>
+      </div>
+    </div>
+    <p class="nota">Telas com dados de demonstração.</p>
+  </section>
+
+  <section class="bloco parceria" id="hype-lab">
+    <h2>Vídeos com a Hype Lab <span class="selo">Em breve</span></h2>
+    <p class="lede">A Hype Lab grava e edita vídeos de empresas para as redes sociais. Pela parceria, quem contrata o site pode pedir os vídeos à Hype Lab, e quem contrata os vídeos pode pedir o site.</p>
+    <div class="cartao">
+      <div class="t">Hype Lab</div>
+      <div class="rotulo">VÍDEOS</div>
+      <p>O site da Hype Lab está em preparação.</p>
+      <a class="link" href="https://www.instagram.com/hypelaab/" target="_blank" rel="noopener noreferrer">Ver no Instagram →</a>
+    </div>
+  </section>
+
+  <section class="bloco" id="como-funciona">
+    <h2>Como funciona</h2>
+    <ol class="passos">
+      <li>Preencha o formulário com o nome, a empresa e o serviço.</li>
+      <li>O WhatsApp abre com a mensagem pronta.</li>
+      <li>O orçamento é enviado pelo WhatsApp.</li>
+    </ol>
+  </section>
+
+  <section class="bloco" id="orcamento">
+    <h2>Pedir orçamento</h2>
+
+    <!-- data-pagina vai na mensagem e no evento do pixel; páginas de anúncio futuras usam o mesmo script. -->
+    <form id="form-orcamento" data-pagina="inicio" data-nome-pagina="Início" autocomplete="on">
+      <label class="campo">Nome
+        <input type="text" name="nome" autocomplete="name" required maxlength="60" pattern=".*\S.*">
+      </label>
+      <label class="campo">Nome da empresa
+        <input type="text" name="empresa" autocomplete="organization" required maxlength="60" pattern=".*\S.*">
+      </label>
+      <fieldset>
+        <legend>Serviço</legend>
+        <label class="opcao"><input type="radio" name="servico" value="site" required><span>Site</span></label>
+        <label class="opcao"><input type="radio" name="servico" value="sistema"><span>Sistema web</span></label>
+        <label class="opcao"><input type="radio" name="servico" value="aplicativo"><span>Aplicativo Android</span></label>
+        <label class="opcao"><input type="radio" name="servico" value="automacao"><span>Automação</span></label>
+        <label class="opcao"><input type="radio" name="servico" value="outro"><span>Outro projeto</span></label>
+      </fieldset>
+      <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+      <p class="erro-form" id="erro-form" role="alert"></p>
+      <p class="aviso-form">A mensagem só é enviada quando você toca em enviar no WhatsApp. Esta página não grava os dados do formulário.</p>
+    </form>
+    <noscript>
+      <p class="aviso-form">O formulário precisa de JavaScript. Também é possível falar direto pelo <a href="https://wa.me/5562992322393">WhatsApp</a>.</p>
+    </noscript>
+  </section>
+
+  <section class="bloco privacidade" id="privacidade">
+    <h2>Privacidade</h2>
+    <p>O formulário não envia dados para este site. Ele abre o WhatsApp com a mensagem pronta.</p>
+    <p>Com os cookies aceitos, a página usa o Meta Pixel, da Meta, para medir as visitas e os pedidos de orçamento que vêm dos anúncios no Facebook e no Instagram. O nome e a empresa digitados no formulário não são enviados à Meta. Com os cookies recusados, o Meta Pixel não é carregado.</p>
+    <p id="escolha-cookies">A escolha fica salva neste navegador. <button type="button" class="link-botao" id="rever-cookies">Rever a escolha de cookies</button></p>
+  </section>
+
+  <footer>
+    <div class="grade">
+      <div class="cartao">
+        <div class="marca"><span class="reservado">NOME RESERVADO</span></div>
+        <p>Sites, sistemas, aplicativos e automações. Responsável: João Victor.</p>
+        <div class="links">
+          <a href="https://wa.me/5562992322393" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="mailto:jvmartins71@gmail.com">E-mail</a>
+        </div>
+      </div>
+      <div class="cartao">
+        <div class="marca">Hype Lab <span class="selo">Em breve</span></div>
+        <p>Gravação e edição de vídeo.</p>
+        <div class="links">
+          <a href="https://www.instagram.com/hypelaab/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<div class="cookies" id="aviso-cookies" hidden>
+  <div class="wrap">
+    <p>Esta página usa cookies do Meta Pixel para medir os resultados dos anúncios. <a href="#privacidade">Privacidade</a></p>
+    <div class="acoes">
+      <button type="button" class="recusar" id="recusar-cookies">Recusar</button>
+      <button type="button" class="aceitar" id="aceitar-cookies">Aceitar</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
