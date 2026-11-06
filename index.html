@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!-- RESERVADO: nome da empresa no título, na descrição e no rodapé; endereço canônico com o domínio novo. -->
-<title>Sites, sistemas, aplicativos e automações sob encomenda</title>
-<meta name="description" content="Desenvolvimento sob encomenda de sites, sistemas web, aplicativos Android e automações para empresas. Orçamento pelo WhatsApp.">
+<!-- RESERVADO: endereço canônico (link rel="canonical" e og:url) quando o domínio creativecircuit.com.br for comprado. -->
+<title>Creative Circuit: sites, sistemas, aplicativos e automações sob encomenda</title>
+<meta name="description" content="Creative Circuit: desenvolvimento sob encomenda de sites, sistemas web, aplicativos Android e automações para empresas. Orçamento pelo WhatsApp.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <!-- CSP: além do 'self', libera só o que o Meta Pixel usa.
      script-src connect.facebook.net: o script do pixel e a configuração dele.
@@ -14,8 +14,9 @@
      Ficam de fora form-action e frame-src, que o pixel só usa em navegador sem sendBeacon. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.facebook.com; connect-src https://www.facebook.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sites, sistemas, aplicativos e automações sob encomenda">
-<meta property="og:description" content="Desenvolvimento sob encomenda de sites, sistemas web, aplicativos Android e automações para empresas. Orçamento pelo WhatsApp.">
+<meta property="og:site_name" content="Creative Circuit">
+<meta property="og:title" content="Creative Circuit: sites, sistemas, aplicativos e automações sob encomenda">
+<meta property="og:description" content="Creative Circuit: desenvolvimento sob encomenda de sites, sistemas web, aplicativos Android e automações para empresas. Orçamento pelo WhatsApp.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F1614'/%3E%3Ccircle cx='16' cy='16' r='7' fill='%233ECF8E'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fonts/fonts.css">
 <style>
@@ -26,7 +27,6 @@
     --fg-muted: #8B8378;
     --accent: #3ECF8E;
     --border: #2A3530;
-    --reservado: #E0A84A;
     --nude: #D9B89C; /* cor da Hype Lab, só na aba e no painel dela */
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -37,9 +37,6 @@
   a { color: inherit; }
   h1, h2, .marca, .t { font-family: 'Fraunces', serif; font-weight: 500; }
   [id] { scroll-margin-top: 72px; }
-
-  /* Espaço reservado: some antes de publicar (buscar RESERVADO) */
-  .reservado { display: inline-block; border: 1px dashed var(--reservado); color: var(--reservado); border-radius: 4px; padding: 1px 6px; font-family: 'Space Mono', monospace; font-size: 0.78rem; font-weight: 400; line-height: 1.5; }
 
   /* Selo "Em breve" */
   .selo { display: inline-block; font-family: 'Public Sans', sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--bg); background: var(--fg-muted); border-radius: 999px; padding: 1px 8px; vertical-align: middle; line-height: 1.6; }
@@ -153,7 +150,7 @@
 <!-- Abas das duas empresas. Quando o site da Hype Lab estiver no ar, a aba dela vira link para o domínio dela. -->
 <nav class="abas" aria-label="Empresas">
   <div class="wrap" role="tablist">
-    <a class="aba" role="tab" id="aba-nos" href="#nos" aria-controls="nos" aria-selected="true"><span class="reservado">NOME RESERVADO</span></a>
+    <a class="aba" role="tab" id="aba-nos" href="#nos" aria-controls="nos" aria-selected="true">Creative Circuit</a>
     <a class="aba aba-hype" role="tab" id="aba-hype" href="#hype-lab" aria-controls="hype-lab" aria-selected="false">Hype Lab <span class="selo">Em breve</span></a>
   </div>
 </nav>
@@ -298,7 +295,7 @@
   <footer>
     <div class="grade">
       <div class="cartao">
-        <div class="marca"><span class="reservado">NOME RESERVADO</span></div>
+        <div class="marca">Creative Circuit</div>
         <p>Sites, sistemas, aplicativos e automações. Responsável: João Victor.</p>
         <div class="links">
           <a href="https://wa.me/5562992322393" target="_blank" rel="noopener noreferrer">WhatsApp</a>
