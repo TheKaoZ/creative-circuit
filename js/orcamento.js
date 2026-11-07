@@ -9,7 +9,7 @@
     pixelId: '',
     // Números com 55 + DDD, só dígitos. Quando o site da Hype Lab entrar, o número dela entra aqui.
     whatsapp: {
-      empresa: '5562992322393'
+      empresa: '5562993198024'
     },
     // Cada serviço do formulário: como aparece na mensagem e para qual número vai.
     servicos: {
