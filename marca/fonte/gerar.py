@@ -130,13 +130,13 @@ def logo_horizontal(cor_nome, cor1, cor2, fundo=None):
             f'<path transform="translate({x_texto:.2f},{base:.2f})" d="{d}" fill="{cor_nome}"/></svg>')
 
 
-def icone(cor1, cor2, fundo=None, folga=1.65, px=1080):
+def icone(cor1, cor2, fundo=None, folga=1.65, px=1080, cantos=0):
     """Só o símbolo num quadrado. Com folga 1.65 ele cabe inteiro no círculo da foto de perfil."""
     x0, y0, x1, y1 = caixa()
     lado = max(x1 - x0, y1 - y0) * folga
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     vx, vy = cx - lado / 2, cy - lado / 2
-    fundo_svg = (f'<rect x="{vx:.2f}" y="{vy:.2f}" width="{lado:.2f}" height="{lado:.2f}" fill="{fundo}"/>'
+    fundo_svg = (f'<rect x="{vx:.2f}" y="{vy:.2f}" width="{lado:.2f}" height="{lado:.2f}" rx="{lado * cantos:.2f}" fill="{fundo}"/>'
                  if fundo else "")
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{vx:.2f} {vy:.2f} {lado:.2f} {lado:.2f}" '
             f'width="{px}" height="{px}">{fundo_svg}{simbolo(cor1, cor2)}</svg>')
@@ -176,6 +176,7 @@ if __name__ == "__main__":
         "logo-para-fundo-escuro": logo_horizontal(CREME, VERDE, CREME),      # sem fundo
         "logo-para-fundo-claro": logo_horizontal(FUNDO, VERDE_ESCURO, FUNDO),
         "simbolo": icone(VERDE, CREME, folga=1.08, px=1024),                 # só o CC, sem fundo
+        "favicon": icone(VERDE, CREME, FUNDO, folga=1.3, px=512, cantos=0.2),  # ícone da aba do site
         "capa-whatsapp": capa(),                                             # capa do WhatsApp Business
     }
     for nome, svg in pecas.items():
