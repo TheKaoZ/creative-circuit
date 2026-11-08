@@ -142,6 +142,19 @@ def icone(cor1, cor2, fundo=None, folga=1.65, px=1080):
             f'width="{px}" height="{px}">{fundo_svg}{simbolo(cor1, cor2)}</svg>')
 
 
+def capa(px_w=1920, px_h=1080, larg=0.55, meio_y=0.42):
+    """Capa 16:9 (WhatsApp Business): fundo da marca e a logo no meio, com folga para o corte do app."""
+    logo = logo_horizontal(CREME, VERDE, CREME)
+    _, _, w, h = map(float, re.search(r'viewBox="([^"]+)"', logo).group(1).split())
+    lw = px_w * larg
+    lh = lw * h / w
+    x, y = (px_w - lw) / 2, px_h * meio_y - lh / 2
+    dentro = re.sub(r'width="\d+" height="\d+"', f'x="{x:.1f}" y="{y:.1f}" width="{lw:.1f}" height="{lh:.1f}"',
+                    logo, count=1)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {px_w} {px_h}" width="{px_w}" height="{px_h}">'
+            f'<rect width="{px_w}" height="{px_h}" fill="{FUNDO}"/>{dentro}</svg>')
+
+
 def png(svg_path, png_path):
     """Fotografa o SVG no Chrome sem fundo (o transparente continua transparente)."""
     w, h = re.search(r'width="(\d+)" height="(\d+)"', svg_path.read_text(encoding="utf-8")).groups()
@@ -163,6 +176,7 @@ if __name__ == "__main__":
         "logo-para-fundo-escuro": logo_horizontal(CREME, VERDE, CREME),      # sem fundo
         "logo-para-fundo-claro": logo_horizontal(FUNDO, VERDE_ESCURO, FUNDO),
         "simbolo": icone(VERDE, CREME, folga=1.08, px=1024),                 # só o CC, sem fundo
+        "capa-whatsapp": capa(),                                             # capa do WhatsApp Business
     }
     for nome, svg in pecas.items():
         (fonte / f"{nome}.svg").write_text(svg, encoding="utf-8")
