@@ -79,7 +79,7 @@
   .nota { font-size: 0.8rem; color: var(--fg-muted); }
 
   /* SERVIÇOS: cada um abre e fecha, com o exemplo dentro */
-  .servicos { display: grid; gap: 10px; margin-top: 18px; }
+  .servicos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 18px; }  /* minmax: a faixa larga não alarga o cartão */
   details.servico { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; }
   details.servico[open] { border-color: #3A4A43; }
   details.servico summary { list-style: none; cursor: pointer; padding: 16px 18px; display: grid; grid-template-columns: 1fr auto; column-gap: 14px; align-items: center; }
@@ -96,6 +96,20 @@
   .exemplo p a { color: var(--accent); font-weight: 600; text-decoration: none; }
   .exemplo img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; margin: 4px 0 12px; }
   .exemplo .nota { margin-top: 6px; }
+  .exemplo + .exemplo { border-top: 1px solid var(--border); padding-top: 18px; }
+
+  /* FAIXA DE ISOLAMENTO: produto que ainda não foi lançado. A frase do meio fica sempre centrada e inteira;
+     as cópias dos lados só completam a faixa e são cortadas nas bordas do cartão. */
+  .faixa-area { overflow: hidden; margin: 14px -18px 0; padding: 18px 0; }
+  .faixa { display: flex; justify-content: center; align-items: center; margin: 0 -24px; padding: 13px 0; transform: rotate(-2.5deg);
+    background:
+      repeating-linear-gradient(-45deg, #111 0 7px, #F5C518 7px 14px) top / 100% 5px no-repeat,
+      repeating-linear-gradient(-45deg, #111 0 7px, #F5C518 7px 14px) bottom / 100% 5px no-repeat,
+      #F5C518;
+    color: #111; font-weight: 800; font-size: 0.78rem; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, .45); }
+  .faixa span { flex: none; }
+  .faixa .sep { width: 7px; height: 7px; margin: 0 16px; background: #111; transform: rotate(45deg); }
 
   /* COMO FUNCIONA (dentro do orçamento) */
   .passos { list-style: none; counter-reset: passo; display: grid; gap: 8px; margin-top: 14px; }
@@ -201,6 +215,11 @@
             <p class="nota">Tela com dados de demonstração.</p>
             <a class="link" href="https://thekaoz.github.io/closet/" target="_blank" rel="noopener">Ver o Closet →</a>
           </div>
+          <div class="exemplo">
+            <div class="rotulo">EXEMPLO</div>
+            <div class="nome">Pátio</div>
+            <p>Sistema para estéticas automotivas, com ordens de serviço, quadro dos carros no pátio com a etapa e o prazo de cada um, caixa do dia e contas a pagar. O cliente acompanha o serviço por um link.</p>
+          </div>
         </details>
 
         <details class="servico">
@@ -210,6 +229,18 @@
             <div class="nome">Prato Nutri</div>
             <p>Aplicativo com tabela nutricional e registro das refeições do dia. Gratuito na Google Play.</p>
             <a class="link" href="https://thekaoz.github.io/prato-nutri/" target="_blank" rel="noopener">Ver o Prato Nutri →</a>
+          </div>
+          <div class="exemplo">
+            <div class="rotulo">EXEMPLO</div>
+            <div class="nome">Controle de Gastos</div>
+            <p>Aplicativo de registro de despesas, receitas e cartões, com a previsão dos próximos meses. Cada compra parcelada é distribuída nas faturas seguintes do cartão.</p>
+            <div class="faixa-area">
+              <div class="faixa">
+                <span aria-hidden="true">Em teste fechado na Google Play</span><span class="sep" aria-hidden="true"></span>
+                <span>Em teste fechado na Google Play</span>
+                <span class="sep" aria-hidden="true"></span><span aria-hidden="true">Em teste fechado na Google Play</span>
+              </div>
+            </div>
           </div>
         </details>
 
