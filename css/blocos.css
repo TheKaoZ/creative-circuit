@@ -55,9 +55,11 @@
 /* A bolinha fica na altura da primeira linha quando o título quebra em duas. */
 #parceria .hl-servicos h4::before { content: ''; flex: none; width: 8px; height: 8px; margin-top: .42em; border-radius: 50%; background: var(--hl-dourado); }
 #parceria .hl-servicos p { margin-top: 6px; font-size: 0.95rem; color: var(--hl-creme-suave); }
-#parceria .hl-acoes { padding-top: 24px; }
+#parceria .hl-acoes { padding-top: 24px; display: flex; flex-direction: column; gap: 12px; }
 #parceria .hl-painel .btn { background: var(--hl-dourado); color: var(--hl-cacau); }
 #parceria .hl-painel .btn:hover { box-shadow: 0 8px 22px rgba(227, 207, 160, .25); }
+#parceria .hl-painel .btn.contorno { background: transparent; color: var(--hl-dourado); }
+#parceria .hl-painel .btn.contorno:hover { box-shadow: none; background: rgba(227, 207, 160, .1); }
 #parceria .hl-painel :focus-visible { outline-color: var(--hl-dourado); }
 @media (min-width: 720px) {
   #parceria .hl-painel { padding: 40px; }
@@ -72,5 +74,5 @@
   #parceria .hl-logo { font-size: clamp(1.6rem, 2.3vw, 1.9rem); }
   #parceria .hl-servicos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #parceria .hl-servicos li { padding-top: 0; }
-  #parceria .hl-acoes { display: flex; justify-content: flex-end; }
+  #parceria .hl-acoes { flex-direction: row; flex-wrap: wrap; justify-content: flex-end; }
 }
