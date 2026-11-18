@@ -1,84 +1,79 @@
-/* Abas das duas empresas e áreas que abrem e fecham.
-   O endereço (#nos, #hype-lab, #orcamento...) diz qual aba mostrar, então o botão voltar do navegador funciona
-   e um link de anúncio pode abrir direto na aba da Hype Lab. */
+/* Menu do celular, entrada suave dos blocos ao rolar e links que abrem áreas fechadas (perguntas, privacidade). */
 (function () {
   'use strict';
 
-  var abas = Array.prototype.slice.call(document.querySelectorAll('.aba[role="tab"]'));
-  var paineis = abas.map(function (aba) { return document.getElementById(aba.getAttribute('aria-controls')); });
+  // MENU DO CELULAR
+  var botao = document.querySelector('.botao-menu');
+  var menu = document.getElementById('menu');
 
-  function mostrar(indice) {
-    abas.forEach(function (aba, i) {
-      var ativa = i === indice;
-      aba.setAttribute('aria-selected', ativa ? 'true' : 'false');
-      aba.tabIndex = ativa ? 0 : -1;
-      paineis[i].hidden = !ativa;
+  function fecharMenu() {
+    if (!menu || !menu.classList.contains('aberto')) return;
+    menu.classList.remove('aberto');
+    botao.setAttribute('aria-expanded', 'false');
+  }
+
+  if (botao && menu) {
+    botao.addEventListener('click', function () {
+      var abrir = !menu.classList.contains('aberto');
+      menu.classList.toggle('aberto', abrir);
+      botao.setAttribute('aria-expanded', abrir ? 'true' : 'false');
     });
+    // Tocar num item leva até a seção e fecha o menu.
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a')) fecharMenu();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menu.classList.contains('aberto')) {
+        fecharMenu();
+        botao.focus();
+      }
+    });
+    // Ao girar o tablet ou alargar a janela, o menu largo assume e o do celular fecha.
+    var largo = window.matchMedia('(min-width: 1200px)');
+    var aoMudar = function (m) { if (m.matches) fecharMenu(); };
+    if (largo.addEventListener) largo.addEventListener('change', aoMudar);
+    else if (largo.addListener) largo.addListener(aoMudar);
   }
 
-  function painelDe(el) {
-    for (var i = 0; i < paineis.length; i++) {
-      if (paineis[i] === el || paineis[i].contains(el)) return i;
-    }
-    return -1;
+  // ENTRADA SUAVE: blocos com data-surge aparecem quando chegam na tela.
+  // Irmãos entram um pouco depois do outro, até um limite, para a grade não demorar.
+  var blocos = Array.prototype.slice.call(document.querySelectorAll('[data-surge]'));
+  blocos.forEach(function (el) {
+    var irmaos = Array.prototype.filter.call(el.parentElement.children, function (x) { return x.hasAttribute('data-surge'); });
+    var posicao = irmaos.indexOf(el);
+    if (posicao > 0) el.style.transitionDelay = Math.min(posicao, 5) * 80 + 'ms';
+  });
+  if ('IntersectionObserver' in window) {
+    var observador = new IntersectionObserver(function (entradas) {
+      entradas.forEach(function (entrada) {
+        if (!entrada.isIntersecting) return;
+        entrada.target.classList.add('visivel');
+        observador.unobserve(entrada.target);
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    blocos.forEach(function (el) { observador.observe(el); });
+  } else {
+    blocos.forEach(function (el) { el.classList.add('visivel'); });
   }
 
-  function alvoDoEndereco(hash) {
-    var id = hash ? hash.slice(1) : '';
-    if (!id) return null;
-    try { id = decodeURIComponent(id); } catch (e) { return null; }
-    return document.getElementById(id);
-  }
-
-  // Mostra a aba do alvo e abre as áreas fechadas em volta dele. Devolve true se trocou de aba.
-  function preparar(alvo) {
-    var i = painelDe(alvo);
-    var trocou = i !== -1 && paineis[i].hidden;
-    if (i !== -1) mostrar(i);
+  // LINK PARA DENTRO DE ÁREA FECHADA: abre a área antes de o navegador rolar até ela.
+  function abrirEmVolta(alvo) {
     for (var d = alvo; d; d = d.parentElement) {
       if (d.tagName === 'DETAILS') d.open = true;
     }
-    return trocou;
   }
-
-  function rolarAte(alvo) {
-    if (paineis.indexOf(alvo) !== -1) window.scrollTo({ top: 0, behavior: 'instant' });
-    else alvo.scrollIntoView();
+  function alvoDoEndereco(hash) {
+    if (!hash || hash.length < 2) return null;
+    try { return document.getElementById(decodeURIComponent(hash.slice(1))); } catch (e) { return null; }
   }
-
-  // Clique em link interno: prepara antes de o navegador rolar até o alvo.
   document.addEventListener('click', function (e) {
     var link = e.target.closest ? e.target.closest('a[href^="#"]') : null;
-    if (!link) return;
-    var alvo = alvoDoEndereco(link.getAttribute('href'));
-    if (alvo) preparar(alvo);
+    var alvo = link && alvoDoEndereco(link.getAttribute('href'));
+    if (alvo) abrirEmVolta(alvo);
   });
-
-  // Voltar e avançar do navegador.
-  window.addEventListener('hashchange', function () {
-    var alvo = alvoDoEndereco(location.hash);
-    if (alvo && preparar(alvo)) rolarAte(alvo);
-  });
-
-  // Setas do teclado trocam de aba, como nas abas dos programas.
-  abas.forEach(function (aba, i) {
-    aba.addEventListener('keydown', function (e) {
-      var n = abas.length, j = -1;
-      if (e.key === 'ArrowRight') j = (i + 1) % n;
-      else if (e.key === 'ArrowLeft') j = (i - 1 + n) % n;
-      else if (e.key === 'Home') j = 0;
-      else if (e.key === 'End') j = n - 1;
-      if (j === -1) return;
-      e.preventDefault();
-      abas[j].click();
-      abas[j].focus(); // depois do clique: a troca do endereço tira o foco da aba
-    });
-  });
-
-  mostrar(0);
   var inicial = alvoDoEndereco(location.hash);
-  if (inicial) {
-    preparar(inicial);
-    rolarAte(inicial);
+  if (inicial && inicial.tagName === 'DETAILS') {
+    abrirEmVolta(inicial);
+    inicial.scrollIntoView();
   }
 })();

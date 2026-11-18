@@ -1,0 +1,76 @@
+/* BLOCOS DE TEXTO: para quem é, serviços, como funciona e parceria.
+   Cada regra fica presa ao id da sua seção. Usa só as variáveis e as peças do base.css. */
+
+/* ---------- PARA QUEM É (fundo escuro) ---------- */
+#para-quem .bl-situacoes { list-style: none; }
+#para-quem .bl-situacao { display: flex; gap: 18px; align-items: flex-start; padding: 26px 24px; transition: border-color .2s ease; }
+#para-quem .bl-situacao:hover { border-color: rgba(62, 207, 142, .45); }
+#para-quem .bl-marca { flex: none; display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--verde); color: var(--noite); }
+#para-quem .bl-marca svg { width: 20px; height: 20px; }
+#para-quem .bl-situacao h3 { margin-bottom: 8px; }
+#para-quem .bl-situacao p { color: var(--creme-suave); }
+
+/* ---------- SERVIÇOS (fundo creme) ---------- */
+#servicos .bl-servico { display: flex; flex-direction: column; align-items: flex-start; padding: 28px 24px; transition: transform .25s ease, box-shadow .25s ease; }
+@media (hover: hover) { #servicos .bl-servico:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(15, 22, 20, .12); } }
+#servicos .bl-icone { display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; margin-bottom: 20px; border-radius: 16px; background: var(--noite); color: var(--verde); }
+#servicos .bl-icone svg { width: 28px; height: 28px; }
+#servicos .bl-servico h3 { margin-bottom: 10px; }
+#servicos .bl-servico p { color: var(--texto-suave); }
+#servicos .bl-servico .link-seta { margin-top: auto; padding-top: 20px; min-height: 44px; }
+
+/* ---------- COMO FUNCIONA: uma trilha de circuito liga os quatro passos ---------- */
+#como-funciona .bl-etapas { list-style: none; display: grid; gap: 0; }
+#como-funciona .bl-etapa { position: relative; padding: 0 0 36px 64px; }
+#como-funciona .bl-etapa:last-child { padding-bottom: 0; }
+#como-funciona .bl-etapa::before { content: ''; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: linear-gradient(to bottom, rgba(62, 207, 142, .55), rgba(62, 207, 142, .15)); }
+#como-funciona .bl-etapa:last-child::before { display: none; }
+/* O número fica num nó em anel, como as pontas da logo. */
+#como-funciona .bl-num { position: absolute; left: 0; top: 0; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; border: 2.5px solid var(--verde); background: var(--noite); color: var(--verde); font-family: var(--fonte-mono); font-weight: 700; font-size: 1rem; }
+#como-funciona .bl-etapa h3 { padding-top: 9px; margin-bottom: 8px; }
+#como-funciona .bl-etapa p { color: var(--creme-suave); max-width: 40ch; }
+@media (min-width: 1024px) {
+  #como-funciona .bl-etapas { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+  #como-funciona .bl-etapa { padding: 64px 0 0 0; }
+  #como-funciona .bl-etapa::before { left: 44px; right: -24px; top: 21px; bottom: auto; width: auto; height: 2px; background: linear-gradient(to right, rgba(62, 207, 142, .55), rgba(62, 207, 142, .15)); }
+  #como-funciona .bl-etapa:last-child::before { display: none; }
+  #como-funciona .bl-etapa h3 { padding-top: 0; }
+}
+
+/* ---------- PARCERIA (fundo creme): o quadro usa as cores da Hype Lab ---------- */
+/* A Hype Lab é outra empresa: o quadro dela tem o cacau, o dourado e a fonte da marca dela. */
+#parceria { --hl-cacau: #2A201B; --hl-cacau-2: #3B2E27; --hl-dourado: #E3CFA0; --hl-creme: #F7F4EF; --hl-creme-suave: #CDBFB3; --hl-borda: #4A3B33; }
+#parceria .hl-cabeca { max-width: 680px; margin-bottom: 36px; }
+#parceria .hl-painel { position: relative; overflow: hidden; isolation: isolate; background: var(--hl-cacau); color: var(--hl-creme); border-radius: 24px; padding: 28px 22px; box-shadow: 0 24px 50px rgba(42, 32, 27, .25); }
+#parceria .hl-painel::before { content: ''; position: absolute; z-index: -1; width: 520px; height: 520px; top: -300px; right: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(227, 207, 160, .28) 0%, rgba(227, 207, 160, 0) 68%); }
+#parceria .hl-marca { padding-bottom: 22px; border-bottom: 1px solid var(--hl-borda); }
+/* Logo da Hype Lab: o "a" é um frasco Erlenmeyer em SVG, com 1,54 em de largura e a base 0,04 em abaixo da linha do texto. */
+#parceria .hl-logo { font-family: 'Syne', 'Arial Black', sans-serif; font-weight: 800; font-size: 2rem; line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; }
+#parceria .hl-logo .frasco { display: inline-block; width: 1.54em; height: .95em; vertical-align: -0.04em; }
+#parceria .hl-logo .frasco-liquido { fill: var(--hl-dourado); }
+#parceria .hl-marca p:not(.hl-logo) { margin-top: 8px; font-size: 0.95rem; color: var(--hl-creme-suave); }
+#parceria .hl-servicos { list-style: none; display: grid; }
+#parceria .hl-servicos li { padding: 20px 0; border-bottom: 1px solid var(--hl-borda); }
+#parceria .hl-servicos h4 { display: flex; align-items: flex-start; gap: 10px; font-family: var(--fonte-titulo); font-size: 1.15rem; font-weight: 500; line-height: 1.25; }
+/* A bolinha fica na altura da primeira linha quando o título quebra em duas. */
+#parceria .hl-servicos h4::before { content: ''; flex: none; width: 8px; height: 8px; margin-top: .42em; border-radius: 50%; background: var(--hl-dourado); }
+#parceria .hl-servicos p { margin-top: 6px; font-size: 0.95rem; color: var(--hl-creme-suave); }
+#parceria .hl-acoes { padding-top: 24px; }
+#parceria .hl-painel .btn { background: var(--hl-dourado); color: var(--hl-cacau); }
+#parceria .hl-painel .btn:hover { box-shadow: 0 8px 22px rgba(227, 207, 160, .25); }
+#parceria .hl-painel :focus-visible { outline-color: var(--hl-dourado); }
+@media (min-width: 720px) {
+  #parceria .hl-painel { padding: 40px; }
+  #parceria .hl-logo { font-size: 2.4rem; }
+  #parceria .hl-servicos { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; border-bottom: 1px solid var(--hl-borda); }
+  #parceria .hl-servicos li { padding: 24px 0; border-bottom: 0; }
+}
+@media (min-width: 1024px) {
+  #parceria .hl-painel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: 48px; padding: 48px; }
+  #parceria .hl-marca { grid-row: span 2; padding: 0 48px 0 0; border-bottom: 0; border-right: 1px solid var(--hl-borda); }
+  /* A coluna da marca tem um terço do quadro: o logo diminui para caber numa linha só. */
+  #parceria .hl-logo { font-size: clamp(1.6rem, 2.3vw, 1.9rem); }
+  #parceria .hl-servicos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #parceria .hl-servicos li { padding-top: 0; }
+  #parceria .hl-acoes { display: flex; justify-content: flex-end; }
+}

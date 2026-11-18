@@ -1,0 +1,99 @@
+/* TOPO (#inicio) E FAIXA DE PROJETOS (#faixa). Tudo preso ao id ou ao prefixo tp-. */
+
+/* ---------- TOPO ---------- */
+#inicio { position: relative; isolation: isolate; overflow: hidden; background: var(--noite); color: var(--creme); }
+
+/* Fundo: camadas de baixo para cima (brilho verde em movimento lento, grade, trilhas de circuito, grão). */
+#inicio .tp-fundo { position: absolute; inset: 0; z-index: -1; overflow: hidden;
+  background: linear-gradient(165deg, #13201B 0%, var(--noite) 55%, #0B110F 100%); }
+#inicio .tp-brilho { position: absolute; border-radius: 50%; will-change: transform; }
+#inicio .tp-brilho-1 { width: 120vmax; height: 120vmax; max-width: 1500px; max-height: 1500px; top: -64vmax; right: -50vmax;
+  background: radial-gradient(circle at center, rgba(62, 207, 142, .30) 0%, rgba(62, 207, 142, .10) 40%, rgba(62, 207, 142, 0) 68%);
+  animation: tp-deriva-1 22s ease-in-out infinite alternate; }
+#inicio .tp-brilho-2 { width: 90vmax; height: 90vmax; max-width: 1100px; max-height: 1100px; bottom: -50vmax; left: -46vmax;
+  background: radial-gradient(circle at center, rgba(40, 170, 160, .24) 0%, rgba(40, 170, 160, .08) 40%, rgba(40, 170, 160, 0) 68%);
+  animation: tp-deriva-2 28s ease-in-out infinite alternate; }
+@keyframes tp-deriva-1 { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-9%, 10%, 0) scale(1.12); } }
+@keyframes tp-deriva-2 { from { transform: translate3d(0, 0, 0) scale(1.05); } to { transform: translate3d(12%, -8%, 0) scale(.92); } }
+/* Grade fina, como uma placa de circuito, que some nas bordas. */
+#inicio .tp-grade { position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(62, 207, 142, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(62, 207, 142, .07) 1px, transparent 1px);
+  background-size: 44px 44px; background-position: center top;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 70% 35%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(ellipse 70% 60% at 70% 35%, #000 0%, transparent 100%); }
+/* Trilhas com cantos de 45 graus e nós em anel, no desenho da logo. Um pulso de luz corre por cada uma. */
+#inicio .tp-trilhas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .55; }
+#inicio .tp-trilha { fill: none; stroke: rgba(62, 207, 142, .35); stroke-width: 2; stroke-linejoin: round; }
+#inicio .tp-no { fill: var(--noite); stroke: rgba(62, 207, 142, .55); stroke-width: 2.5; }
+#inicio .tp-pulso { fill: none; stroke: var(--verde); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 7 93; stroke-dashoffset: 100; animation: tp-corre 7s linear infinite; }
+#inicio .tp-pulso:nth-of-type(2) { animation-duration: 9s; animation-delay: -3s; }
+#inicio .tp-pulso:nth-of-type(3) { animation-duration: 8s; animation-delay: -5s; }
+#inicio .tp-pulso:nth-of-type(4) { animation-duration: 10s; animation-delay: -1s; }
+@keyframes tp-corre { to { stroke-dashoffset: 0; } }
+/* Grão sutil: ruído gerado por um SVG pequeno dentro do próprio CSS (a página só aceita imagens do site e data:). */
+#inicio .tp-grao { position: absolute; inset: 0; opacity: .16; mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .78 0 0 0 0 .92 0 0 0 0 .85 .9 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+#inicio .tp-conteudo { display: grid; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 40px; }
+#inicio h1 { max-width: 15ch; font-size: clamp(2.3rem, 10vw, 4.4rem); line-height: 1.02; letter-spacing: -0.03em; }
+#inicio .tp-destaque { color: var(--verde); }
+#inicio .lede { margin-top: 20px; font-size: 1.1rem; max-width: 44ch; }
+#inicio .acoes { margin-top: 30px; }
+#inicio .acoes .btn { flex: 1 1 150px; min-height: 54px; padding: 0 18px; white-space: nowrap; }
+
+/* Telas dos projetos: uma janela de navegador com o Closet e um celular com o Controle de Gastos. */
+#inicio .tp-visual { position: relative; padding: 0 0 56px; }
+#inicio .tp-navegador { position: relative; border-radius: 14px; overflow: hidden; background: var(--noite-3); border: 1px solid var(--borda-escura); box-shadow: 0 30px 60px rgba(0, 0, 0, .5), 0 0 0 1px rgba(62, 207, 142, .06); }
+#inicio .tp-barra { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #202D28; border-bottom: 1px solid var(--borda-escura); }
+#inicio .tp-barra span { width: 9px; height: 9px; border-radius: 50%; background: #3A4A43; }
+#inicio .tp-barra span:first-child { background: var(--verde); }
+#inicio .tp-barra i { flex: 1; height: 14px; margin-left: 10px; max-width: 220px; border-radius: 999px; background: #2A3832; }
+#inicio .tp-navegador img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: left top; }
+#inicio .tp-celular { position: absolute; right: 4%; bottom: 0; width: 32%; max-width: 190px; padding: 5px; border-radius: 26px; background: #070B0A; border: 1px solid #33443D; box-shadow: 0 24px 50px rgba(0, 0, 0, .6); animation: tp-flutua 6s ease-in-out infinite alternate; }
+#inicio .tp-celular img { width: 100%; height: auto; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; border-radius: 21px; }
+@keyframes tp-flutua { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -12px, 0); } }
+
+/* Os quatro serviços, numa linha embaixo do topo. */
+#inicio .tp-servicos { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 18px; padding-bottom: 48px; }
+#inicio .tp-servicos li { display: flex; align-items: center; gap: 12px; padding: 16px 0; border-top: 1px solid var(--borda-escura); font-family: var(--fonte-titulo); font-size: 1.08rem; line-height: 1.2; }
+#inicio .tp-servicos svg { flex: none; width: 26px; height: 26px; color: var(--verde); }
+
+@media (min-width: 720px) {
+  #inicio .tp-conteudo { padding-top: 104px; padding-bottom: 64px; }
+  #inicio .acoes .btn { flex: 0 0 auto; padding: 0 32px; }
+  #inicio .tp-servicos { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; padding-bottom: 64px; }
+  #inicio .tp-servicos li { padding: 20px 0 0; }
+}
+@media (min-width: 1024px) {
+  #inicio .tp-conteudo { grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 56px; padding-top: 96px; padding-bottom: 80px; }
+  #inicio .lede { font-size: 1.2rem; }
+  #inicio .tp-visual { padding: 0 0 48px 0; margin-right: -24px; }
+  #inicio .tp-celular { right: auto; left: -40px; width: 30%; }
+}
+
+/* ---------- FAIXA DE PROJETOS ---------- */
+#faixa { background: var(--noite-2); border-top: 1px solid var(--borda-escura); border-bottom: 1px solid var(--borda-escura); padding: 32px 0 36px; overflow: hidden; }
+#faixa .rotulo { display: flex; justify-content: center; margin-bottom: 20px; }
+#faixa .tp-janela { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+#faixa .tp-trilho { display: flex; width: max-content; animation: tp-passa 34s linear infinite; }
+/* Cada lista tem pelo menos a largura da tela, para a emenda não aparecer em tela larga. */
+#faixa .tp-lista { --vao: 16px; list-style: none; display: flex; flex: none; align-items: center; justify-content: space-around; gap: var(--vao); min-width: 100vw; padding-right: var(--vao); }
+#faixa .tp-projeto { flex: none; display: flex; align-items: center; gap: 12px; padding: 8px 20px 8px 8px; border-radius: 999px; background: var(--noite-3); border: 1px solid var(--borda-escura); font-family: var(--fonte-titulo); font-size: 1.12rem; white-space: nowrap; }
+#faixa .tp-projeto img { flex: none; width: 44px; height: 44px; border-radius: 12px; }
+#faixa .tp-janela:hover .tp-trilho, #faixa .tp-janela:focus-within .tp-trilho { animation-play-state: paused; }
+@keyframes tp-passa { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@media (min-width: 720px) {
+  #faixa { padding: 40px 0 44px; }
+  #faixa .tp-lista { --vao: 28px; }
+}
+
+/* Movimento reduzido: sem brilho andando, sem pulso, sem celular flutuando, sem faixa correndo.
+   A faixa vira uma grade parada, sem a cópia. */
+@media (prefers-reduced-motion: reduce) {
+  #inicio .tp-brilho, #inicio .tp-celular { animation: none; }
+  #inicio .tp-pulso { display: none; }
+  #faixa .tp-janela { -webkit-mask-image: none; mask-image: none; }
+  #faixa .tp-trilho { animation: none; width: auto; justify-content: center; }
+  #faixa .tp-lista { flex: 0 1 auto; flex-wrap: wrap; justify-content: center; min-width: 0; padding: 0 var(--lateral); }
+  #faixa .tp-lista[aria-hidden="true"] { display: none; }
+}

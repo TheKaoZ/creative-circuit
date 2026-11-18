@@ -7,312 +7,575 @@
 <title>Creative Circuit: sites, sistemas, aplicativos e automações sob encomenda</title>
 <meta name="description" content="Creative Circuit: desenvolvimento sob encomenda de sites, sistemas web, aplicativos Android e automações para empresas. Orçamento pelo WhatsApp.">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<!-- CSP: além do 'self', libera só o que o Meta Pixel usa.
+<meta name="theme-color" content="#0F1614">
+<!-- CSP: tudo vem do próprio site (fontes, estilos e imagens), mais o que o Meta Pixel usa.
      script-src connect.facebook.net: o script do pixel e a configuração dele.
      img-src www.facebook.com: o envio dos eventos (PageView e Lead), que sai como imagem.
      connect-src www.facebook.com: o mesmo envio, quando o evento fica grande demais para imagem (sendBeacon).
-     Ficam de fora form-action e frame-src, que o pixel só usa em navegador sem sendBeacon. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://www.facebook.com; connect-src https://www.facebook.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+     style-src sem 'unsafe-inline': nenhum atributo style no HTML; o JavaScript pode mudar element.style. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://connect.facebook.net; style-src 'self'; font-src 'self'; img-src 'self' data: https://www.facebook.com; connect-src https://www.facebook.com; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Creative Circuit">
 <meta property="og:title" content="Creative Circuit: sites, sistemas, aplicativos e automações sob encomenda">
 <meta property="og:description" content="Creative Circuit: desenvolvimento sob encomenda de sites, sistemas web, aplicativos Android e automações para empresas. Orçamento pelo WhatsApp.">
-<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/img/favicon.png" type="image/png">
-<link rel="apple-touch-icon" href="/img/favicon.png">
-<link rel="stylesheet" href="/fonts/fonts.css">
-<style>
-  :root {
-    --bg: #0F1614;
-    --bg-alt: #1C2622;
-    --fg: #F5F3EE;
-    --fg-muted: #8B8378;
-    --accent: #3ECF8E;
-    --border: #2A3530;
-    --nude: #D9B89C; /* cor da Hype Lab, só na aba e no painel dela */
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  [hidden] { display: none !important; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--fg); font-family: 'Public Sans', sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-  a { color: inherit; }
-  h1, h2, .marca, .t { font-family: 'Fraunces', serif; font-weight: 500; }
-  [id] { scroll-margin-top: 72px; }
-
-  /* Selo "Em breve" */
-  .selo { display: inline-block; font-family: 'Public Sans', sans-serif; font-size: 0.66rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--bg); background: var(--fg-muted); border-radius: 999px; padding: 1px 8px; vertical-align: middle; line-height: 1.6; }
-
-  /* ABAS: as duas empresas, metade da largura cada */
-  nav.abas { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--border); }
-  nav.abas .wrap { display: grid; grid-template-columns: 1fr 1fr; padding: 0; }
-  .aba { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 0 10px; border-bottom: 3px solid transparent; margin-bottom: -1px; color: var(--fg-muted); text-decoration: none; font-family: 'Fraunces', serif; font-size: 1.05rem; white-space: nowrap; }
-  .aba:hover { color: var(--fg); }
-  .aba[aria-selected="true"] { color: var(--fg); background: var(--bg-alt); border-bottom-color: var(--accent); }
-  .aba-hype[aria-selected="true"] { border-bottom-color: var(--nude); }
-  .painel-hype .tag { color: var(--nude); }
-  .aba:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .simbolo { flex: none; display: block; }
-  @media (max-width: 379px) { .aba .simbolo { display: none; } } /* em tela muito estreita o nome não caberia */
-
-  /* TÍTULO */
-  .hero { padding: 44px 0 32px; }
-  .tag { font-size: 0.8rem; letter-spacing: .06em; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
-  .hero h1 { font-size: clamp(2rem, 7vw, 3.2rem); line-height: 1.15; max-width: 18ch; }
-  .hero h1 .selo { font-size: 0.75rem; margin-left: 6px; }
-  .hero p { margin-top: 16px; font-size: 1.08rem; color: var(--fg-muted); max-width: 46ch; }
-  .btn { display: inline-block; background: var(--accent); color: #0F1614; font-weight: 600; font-size: 1rem; padding: 13px 22px; border-radius: 6px; text-decoration: none; border: 0; cursor: pointer; font-family: inherit; }
-  .btn.secundario { background: none; color: var(--fg); border: 1px solid var(--border); }
-  .hero .btn { margin-top: 24px; }
-
-  /* SUMÁRIO */
-  .sumario { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
-  .sumario .rot { width: 100%; font-size: 0.78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-muted); }
-  .sumario a { text-decoration: none; font-size: 0.92rem; font-weight: 600; border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; }
-  .sumario a:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* SEÇÕES */
-  section.bloco { padding: 40px 0; border-bottom: 1px solid var(--border); }
-  section.bloco h2 { font-size: clamp(1.5rem, 5vw, 2rem); margin-bottom: 10px; }
-  .lede { color: var(--fg-muted); font-size: 1.02rem; max-width: 54ch; }
-  .link { display: inline-block; margin-top: 14px; color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
-  .nota { font-size: 0.8rem; color: var(--fg-muted); }
-
-  /* SERVIÇOS: cada um abre e fecha, com o exemplo dentro */
-  .servicos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 18px; }  /* minmax: a faixa larga não alarga o cartão */
-  details.servico { background: var(--bg-alt); border: 1px solid var(--border); border-radius: 8px; }
-  details.servico[open] { border-color: #3A4A43; }
-  details.servico summary { list-style: none; cursor: pointer; padding: 16px 18px; display: grid; grid-template-columns: 1fr auto; column-gap: 14px; align-items: center; }
-  details.servico summary::-webkit-details-marker { display: none; }
-  details.servico summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
-  .servico .t { font-size: 1.12rem; }
-  .servico .d { grid-column: 1; font-size: 0.93rem; color: var(--fg-muted); margin-top: 2px; }
-  .seta { grid-column: 2; grid-row: 1 / span 2; width: 10px; height: 10px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: rotate(45deg); margin: 0 4px 4px 0; transition: transform .15s; }
-  details[open] > summary .seta { transform: rotate(-135deg); margin: 4px 4px 0 0; }
-  .exemplo { padding: 0 18px 18px; }
-  .exemplo .rotulo { font-size: 0.75rem; letter-spacing: .06em; color: var(--accent); font-weight: 600; margin-bottom: 4px; }
-  .exemplo .nome { font-family: 'Fraunces', serif; font-size: 1.05rem; }
-  .exemplo p { font-size: 0.93rem; color: var(--fg-muted); }
-  .exemplo p a { color: var(--accent); font-weight: 600; text-decoration: none; }
-  .exemplo img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; margin: 4px 0 12px; }
-  .exemplo .nota { margin-top: 6px; }
-  .exemplo + .exemplo { border-top: 1px solid var(--border); padding-top: 18px; }
-
-  /* FAIXA DE ISOLAMENTO: produto que ainda não foi lançado. A frase do meio fica sempre centrada e inteira;
-     as cópias dos lados só completam a faixa e são cortadas nas bordas do cartão. */
-  .faixa-area { overflow: hidden; margin: 14px -18px 0; padding: 18px 0; }
-  .faixa { display: flex; justify-content: center; align-items: center; margin: 0 -24px; padding: 13px 0; transform: rotate(-2.5deg);
-    background:
-      repeating-linear-gradient(-45deg, #111 0 7px, #F5C518 7px 14px) top / 100% 5px no-repeat,
-      repeating-linear-gradient(-45deg, #111 0 7px, #F5C518 7px 14px) bottom / 100% 5px no-repeat,
-      #F5C518;
-    color: #111; font-weight: 800; font-size: 0.78rem; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
-    box-shadow: 0 3px 10px rgba(0, 0, 0, .45); }
-  .faixa span { flex: none; }
-  .faixa .sep { width: 7px; height: 7px; margin: 0 16px; background: #111; transform: rotate(45deg); }
-
-  /* COMO FUNCIONA (dentro do orçamento) */
-  .passos { list-style: none; counter-reset: passo; display: grid; gap: 8px; margin-top: 14px; }
-  .passos li { counter-increment: passo; position: relative; padding-left: 36px; font-size: 0.93rem; color: var(--fg-muted); }
-  .passos li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 24px; height: 24px; border-radius: 50%; background: var(--bg-alt); border: 1px solid var(--border); color: var(--accent); font-weight: 600; display: flex; align-items: center; justify-content: center; font-size: 0.78rem; }
-
-  /* FORMULÁRIO */
-  form { margin-top: 22px; display: grid; gap: 18px; }
-  label.campo { display: grid; gap: 6px; font-weight: 600; font-size: 0.95rem; }
-  input[type=text] { font: inherit; font-size: 16px; font-weight: 400; color: var(--fg); background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 12px 14px; min-height: 48px; width: 100%; }
-  input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: transparent; }
-  fieldset { border: 0; display: grid; gap: 8px; }
-  legend { font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
-  .opcao { display: flex; align-items: center; gap: 12px; background: var(--bg-alt); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; min-height: 52px; cursor: pointer; }
-  .opcao input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
-  .opcao:has(input:checked) { border-color: var(--accent); }
-  form .btn { width: 100%; min-height: 52px; }
-  .aviso-form { font-size: 0.85rem; color: var(--fg-muted); }
-  .aviso-form a { color: var(--accent); }
-  .erro-form { font-size: 0.9rem; color: #F08A7E; }
-  .erro-form:empty { display: none; }
-
-  /* PRIVACIDADE: fechada, abre ao tocar */
-  details.privacidade { padding: 24px 0; border-bottom: 1px solid var(--border); }
-  details.privacidade summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; font-family: 'Fraunces', serif; font-size: 1.2rem; }
-  details.privacidade summary::-webkit-details-marker { display: none; }
-  details.privacidade .conteudo { padding-top: 14px; }
-  details.privacidade p { font-size: 0.92rem; color: var(--fg-muted); max-width: 60ch; margin-bottom: 12px; }
-  .link-botao { background: none; border: 0; color: var(--accent); font: inherit; font-size: 0.92rem; font-weight: 600; cursor: pointer; padding: 0; text-decoration: underline; }
-
-  /* RODAPÉ: as duas empresas */
-  footer { padding: 32px 0 120px; }
-  footer .grade { display: grid; grid-template-columns: 1fr; gap: 12px; }
-  @media (min-width: 640px) { footer .grade { grid-template-columns: 1fr 1fr; } }
-  footer .cartao { border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
-  footer .marca { font-size: 1.15rem; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
-  footer p { font-size: 0.93rem; color: var(--fg-muted); }
-  footer .links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: 0.92rem; }
-  footer .links a { text-decoration: none; border-bottom: 1px solid var(--border); padding-bottom: 2px; }
-
-  /* AVISO DE COOKIES (só aparece quando o pixel está configurado) */
-  .cookies { position: fixed; left: 0; right: 0; bottom: 0; background: var(--bg-alt); border-top: 1px solid var(--border); padding: 14px 20px calc(14px + env(safe-area-inset-bottom)); z-index: 10; }
-  .cookies .wrap { padding: 0; display: grid; gap: 10px; }
-  .cookies p { font-size: 0.88rem; color: var(--fg); }
-  .cookies p a { color: var(--accent); }
-  .cookies .acoes { display: flex; gap: 10px; }
-  .cookies .acoes button { flex: 1; min-height: 44px; font: inherit; font-weight: 600; font-size: 0.92rem; border-radius: 6px; cursor: pointer; }
-  .cookies .aceitar { background: var(--accent); color: #0F1614; border: 0; }
-  .cookies .recusar { background: none; color: var(--fg); border: 1px solid var(--border); }
-  @media (min-width: 640px) { .cookies .wrap { grid-template-columns: 1fr auto; align-items: center; } .cookies .acoes button { flex: none; padding: 0 18px; } }
-</style>
-<script src="/js/site.js" defer></script>
-<script src="/js/orcamento.js" defer></script>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/favicon.png">
+<script src="js/inicio.js"></script>
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/topo.css">
+<link rel="stylesheet" href="css/blocos.css">
+<link rel="stylesheet" href="css/projetos.css">
+<script src="js/site.js" defer></script>
+<script src="js/projetos.js" defer></script>
+<script src="js/orcamento.js" defer></script>
 </head>
 <body>
 
-<!-- Abas das duas empresas. Quando o site da Hype Lab estiver no ar, a aba dela vira link para o domínio dela. -->
-<nav class="abas" aria-label="Empresas">
-  <div class="wrap" role="tablist">
-    <a class="aba" role="tab" id="aba-nos" href="#nos" aria-controls="nos" aria-selected="true"><img class="simbolo" src="/img/simbolo.svg" alt="" width="24" height="24">Creative Circuit</a>
-    <a class="aba aba-hype" role="tab" id="aba-hype" href="#hype-lab" aria-controls="hype-lab" aria-selected="false">Hype Lab <span class="selo">Em breve</span></a>
-  </div>
-</nav>
+<a class="so-leitor" href="#conteudo">Ir para o conteúdo</a>
 
-<main class="wrap">
-
-  <!-- Sem JavaScript, os dois painéis aparecem um embaixo do outro e as abas levam até eles. -->
-  <div id="nos" role="tabpanel" aria-labelledby="aba-nos">
-
-    <section class="hero">
-      <div class="tag">DESENVOLVIMENTO SOB ENCOMENDA</div>
-      <h1>Sites, sistemas, aplicativos e automações para empresas</h1>
-      <p>Cada projeto é criado para o negócio do cliente. O orçamento é feito pelo WhatsApp.</p>
-      <a class="btn" href="#orcamento">Pedir orçamento</a>
-    </section>
-
-    <nav class="sumario" aria-label="Nesta página">
-      <span class="rot">Nesta página</span>
+<header class="topo-site">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img class="simbolo" src="img/simbolo.svg" alt="" width="30" height="30">Creative Circuit</a>
+    <nav class="menu" id="menu" aria-label="Menu principal">
       <a href="#servicos">Serviços</a>
-      <a href="#parceria">Parceria</a>
-      <a href="#orcamento">Orçamento</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#perguntas">Perguntas</a>
+      <!-- RESERVADO: endereço do site da Hype Lab quando o domínio dela for comprado. Até lá, leva à seção da parceria. -->
+      <a class="parceira" href="#parceria">Hype Lab <small>Parceira</small></a>
+      <a class="btn" href="#contato">Pedir orçamento</a>
     </nav>
+    <a class="btn btn-topo" href="#contato">Pedir orçamento</a>
+    <button class="botao-menu" type="button" aria-expanded="false" aria-controls="menu">
+      <span class="icone" aria-hidden="true"></span><span class="so-leitor">Menu</span>
+    </button>
+  </div>
+</header>
 
-    <section class="bloco" id="servicos">
-      <h2>Serviços</h2>
-      <p class="lede">Abra um serviço para ver exemplos.</p>
-      <div class="servicos">
+<main id="conteudo">
 
-        <details class="servico">
-          <summary><span class="t">Sites</span><span class="seta" aria-hidden="true"></span><span class="d">Sites de apresentação para empresas e páginas de venda de produtos.</span></summary>
-          <div class="exemplo">
-            <p><a href="https://thekaoz.github.io/" target="_blank" rel="noopener">thekaoz.github.io</a></p>
-          </div>
-        </details>
+<!-- TOPO: fundo com brilho verde, grade e trilhas de circuito (css/topo.css). -->
+<section id="inicio" aria-labelledby="inicio-titulo">
+  <div class="tp-fundo" aria-hidden="true">
+    <div class="tp-brilho tp-brilho-1"></div>
+    <div class="tp-brilho tp-brilho-2"></div>
+    <div class="tp-grade"></div>
+    <!-- Trilhas com cantos de 45 graus e nós em anel, como a logo. Os pulsos ficam num grupo próprio para o nth-of-type do CSS contar só eles. -->
+    <svg class="tp-trilhas" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+      <path class="tp-trilha" d="M0 560H20L60 600V640"/>
+      <path class="tp-trilha" d="M1200 140H1010L950 200H820"/>
+      <path class="tp-trilha" d="M0 130H20L60 170V300"/>
+      <path class="tp-trilha" d="M1200 700H1060L1000 640V560"/>
+      <circle class="tp-no" cx="60" cy="640" r="7"/>
+      <circle class="tp-no" cx="820" cy="200" r="7"/>
+      <circle class="tp-no" cx="60" cy="300" r="7"/>
+      <circle class="tp-no" cx="1000" cy="560" r="7"/>
+      <g>
+        <path class="tp-pulso" pathLength="100" d="M0 560H20L60 600V640"/>
+        <path class="tp-pulso" pathLength="100" d="M1200 140H1010L950 200H820"/>
+        <path class="tp-pulso" pathLength="100" d="M0 130H20L60 170V300"/>
+        <path class="tp-pulso" pathLength="100" d="M1200 700H1060L1000 640V560"/>
+      </g>
+    </svg>
+    <div class="tp-grao"></div>
+  </div>
 
-        <details class="servico">
-          <summary><span class="t">Sistemas web</span><span class="seta" aria-hidden="true"></span><span class="d">Sistemas acessados pelo navegador, no computador e no celular, com login de usuários e banco de dados.</span></summary>
-          <div class="exemplo">
-            <img src="/img/closet-painel.webp" width="1366" height="768" loading="lazy" alt="Painel do Closet com estoque, vendas do mês e alerta de estoque baixo">
-            <div class="nome">Closet</div>
-            <p>Sistema para lojas de roupas, com estoque por tamanho e cor, vendas, provisórias e relatórios.</p>
-            <p class="nota">Tela com dados de demonstração.</p>
-            <a class="link" href="https://thekaoz.github.io/closet/" target="_blank" rel="noopener">Ver o Closet →</a>
-          </div>
-          <div class="exemplo">
-            <div class="nome">Pátio</div>
-            <p>Sistema para estéticas automotivas, com ordens de serviço, quadro dos carros no pátio com a etapa e o prazo de cada um, caixa do dia e contas a pagar. O cliente acompanha o serviço por um link.</p>
-            <a class="link" href="https://patio-estetica.netlify.app/" target="_blank" rel="noopener">Ver o Pátio →</a>
-          </div>
-        </details>
+  <div class="wrap tp-conteudo">
+    <div>
+      <span class="rotulo" data-surge>Desenvolvimento sob encomenda</span>
+      <h1 id="inicio-titulo" data-surge>Sites, sistemas, aplicativos e automações para <span class="tp-destaque">empresas</span></h1>
+      <p class="lede" data-surge>Cada projeto é criado para o negócio do cliente. O orçamento é feito pelo WhatsApp.</p>
+      <div class="acoes" data-surge>
+        <a class="btn" href="#contato">Pedir orçamento</a>
+        <a class="btn contorno" href="#projetos">Ver projetos</a>
+      </div>
+    </div>
 
-        <details class="servico">
-          <summary><span class="t">Aplicativos Android</span><span class="seta" aria-hidden="true"></span><span class="d">Aplicativos para celular, com publicação na Google Play.</span></summary>
-          <div class="exemplo">
-            <div class="nome">Prato Nutri</div>
-            <p>Aplicativo com tabela nutricional e registro das refeições do dia. Gratuito na Google Play.</p>
-            <a class="link" href="https://thekaoz.github.io/prato-nutri/" target="_blank" rel="noopener">Ver o Prato Nutri →</a>
-          </div>
-          <div class="exemplo">
-            <div class="nome">Controle de Gastos</div>
-            <p>Aplicativo de registro de despesas, receitas e cartões, com a previsão dos próximos meses. Cada compra parcelada é distribuída nas faturas seguintes do cartão.</p>
-            <div class="faixa-area">
-              <div class="faixa">
-                <span aria-hidden="true">Em teste fechado na Google Play</span><span class="sep" aria-hidden="true"></span>
-                <span>Em teste fechado na Google Play</span>
-                <span class="sep" aria-hidden="true"></span><span aria-hidden="true">Em teste fechado na Google Play</span>
-              </div>
+    <div class="tp-visual" data-surge>
+      <div class="tp-navegador">
+        <div class="tp-barra" aria-hidden="true"><span></span><span></span><span></span><i></i></div>
+        <img src="img/projetos/closet.webp" width="1200" height="750" alt="Painel do Closet, sistema para lojas de roupas, com os totais do estoque e a lista de estoque baixo">
+      </div>
+      <div class="tp-celular">
+        <img src="img/telas/gastos-lancamento.webp" width="450" height="900" alt="Tela de novo lançamento do aplicativo Controle de Gastos">
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <ul class="tp-servicos" data-surge>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18"/></svg>
+        Sites
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 16v-4M12 16V9M16 16v-6"/></svg>
+        Sistemas web
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
+        Aplicativos Android
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"/><path d="M18 3v4h-4M6 21v-4h4"/></svg>
+        Automações
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAIXA: os projetos passando devagar. A segunda lista é a cópia que fecha a volta, escondida do leitor de tela. -->
+<section id="faixa" aria-labelledby="faixa-titulo">
+  <div class="wrap">
+    <h2 class="rotulo" id="faixa-titulo">Projetos desenvolvidos</h2>
+  </div>
+  <div class="tp-janela">
+    <div class="tp-trilho">
+      <ul class="tp-lista">
+        <li class="tp-projeto"><img src="img/icones/closet.webp" width="128" height="128" alt="">Closet</li>
+        <li class="tp-projeto"><img src="img/icones/patio.webp" width="128" height="128" alt="">Pátio</li>
+        <li class="tp-projeto"><img src="img/icones/prato-nutri.webp" width="128" height="128" alt="">Prato Nutri</li>
+        <li class="tp-projeto"><img src="img/icones/controle-gastos.webp" width="128" height="128" alt="">Controle de Gastos</li>
+        <li class="tp-projeto"><img src="img/icones/whatsrobo.webp" width="128" height="128" alt="">WhatsRobô</li>
+      </ul>
+      <ul class="tp-lista" aria-hidden="true">
+        <li class="tp-projeto"><img src="img/icones/closet.webp" width="128" height="128" alt="">Closet</li>
+        <li class="tp-projeto"><img src="img/icones/patio.webp" width="128" height="128" alt="">Pátio</li>
+        <li class="tp-projeto"><img src="img/icones/prato-nutri.webp" width="128" height="128" alt="">Prato Nutri</li>
+        <li class="tp-projeto"><img src="img/icones/controle-gastos.webp" width="128" height="128" alt="">Controle de Gastos</li>
+        <li class="tp-projeto"><img src="img/icones/whatsrobo.webp" width="128" height="128" alt="">WhatsRobô</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUEM É: quatro situações, cada uma com o serviço que atende (css/blocos.css). -->
+<section class="secao" id="para-quem" aria-labelledby="para-quem-titulo">
+  <div class="wrap">
+    <div class="cabeca-secao" data-surge>
+      <span class="rotulo">Para quem é</span>
+      <h2 id="para-quem-titulo">Quando contratar</h2>
+    </div>
+    <ul class="grade duas bl-situacoes">
+      <li class="cartao bl-situacao" data-surge>
+        <span class="bl-marca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <div>
+          <h3>O controle está em planilha ou caderno</h3>
+          <p>Estoque, vendas, ordens de serviço ou contas a pagar podem ser controlados em um sistema feito para o processo da empresa.</p>
+        </div>
+      </li>
+      <li class="cartao bl-situacao" data-surge>
+        <span class="bl-marca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <div>
+          <h3>A empresa ainda não tem site</h3>
+          <p>Um site com os serviços, as fotos e um botão para pedir orçamento pelo WhatsApp.</p>
+        </div>
+      </li>
+      <li class="cartao bl-situacao" data-surge>
+        <span class="bl-marca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <div>
+          <h3>Uma tarefa repetitiva toma tempo no computador</h3>
+          <p>Uma automação faz a tarefa no computador, como o envio de mensagens pelo WhatsApp para uma lista de contatos.</p>
+        </div>
+      </li>
+      <li class="cartao bl-situacao" data-surge>
+        <span class="bl-marca" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+        <div>
+          <h3>Existe a ideia de um aplicativo</h3>
+          <p>O aplicativo Android é desenvolvido a partir da ideia e publicado na Google Play.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- SERVIÇOS: os quatro, cada um com o link para a grade de projetos já filtrada (js/projetos.js). -->
+<section class="secao clara" id="servicos" aria-labelledby="servicos-titulo">
+  <div class="wrap">
+    <div class="cabeca-secao" data-surge>
+      <span class="rotulo">Serviços</span>
+      <h2 id="servicos-titulo">O que a Creative Circuit desenvolve</h2>
+    </div>
+    <div class="grade quatro">
+      <article class="cartao bl-servico" data-surge>
+        <span class="bl-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 9h18"/></svg></span>
+        <h3>Sites</h3>
+        <p>Sites de apresentação para empresas e páginas de venda de produtos.</p>
+        <a class="link-seta" href="#projetos" data-ir-filtro="site"><span>Ver exemplos<span class="so-leitor"> de sites</span></span> <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="cartao bl-servico" data-surge>
+        <span class="bl-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 16v-4M12 16V9M16 16v-6"/></svg></span>
+        <h3>Sistemas web</h3>
+        <p>Sistemas acessados pelo navegador, no computador e no celular, com login de usuários e banco de dados.</p>
+        <a class="link-seta" href="#projetos" data-ir-filtro="sistema"><span>Ver exemplos<span class="so-leitor"> de sistemas web</span></span> <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="cartao bl-servico" data-surge>
+        <span class="bl-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+        <h3>Aplicativos Android</h3>
+        <p>Aplicativos para celular, com publicação na Google Play.</p>
+        <a class="link-seta" href="#projetos" data-ir-filtro="aplicativo"><span>Ver exemplos<span class="so-leitor"> de aplicativos</span></span> <span aria-hidden="true">→</span></a>
+      </article>
+      <article class="cartao bl-servico" data-surge>
+        <span class="bl-icone" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-13.7 5.6M4 12a8 8 0 0 1 13.7-5.6"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span>
+        <h3>Automações</h3>
+        <p>Robôs que fazem tarefas repetitivas no computador, como o envio de mensagens pelo WhatsApp.</p>
+        <a class="link-seta" href="#projetos" data-ir-filtro="automacao"><span>Ver exemplos<span class="so-leitor"> de automações</span></span> <span aria-hidden="true">→</span></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA: quatro etapas ligadas por uma trilha (css/blocos.css). -->
+<section class="secao" id="como-funciona" aria-labelledby="como-funciona-titulo">
+  <div class="wrap">
+    <div class="cabeca-secao" data-surge>
+      <span class="rotulo">Como funciona</span>
+      <h2 id="como-funciona-titulo">Etapas de um projeto</h2>
+    </div>
+    <ol class="bl-etapas">
+      <li class="bl-etapa" data-surge>
+        <span class="bl-num" aria-hidden="true">1</span>
+        <h3>Conversa e orçamento</h3>
+        <p>A empresa conta o que precisa pelo WhatsApp e recebe o orçamento.</p>
+      </li>
+      <li class="bl-etapa" data-surge>
+        <span class="bl-num" aria-hidden="true">2</span>
+        <h3>Roteiro</h3>
+        <p>As telas e as funções são definidas e aprovadas antes do desenvolvimento.</p>
+      </li>
+      <li class="bl-etapa" data-surge>
+        <span class="bl-num" aria-hidden="true">3</span>
+        <h3>Desenvolvimento</h3>
+        <p>O projeto é feito em etapas, com uma versão de teste para a empresa conferir.</p>
+      </li>
+      <li class="bl-etapa" data-surge>
+        <span class="bl-num" aria-hidden="true">4</span>
+        <h3>Publicação</h3>
+        <p>Sites e sistemas vão para a internet, aplicativos para a Google Play e automações são instaladas no computador da empresa.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- PROJETOS: grade com filtro por tipo (css/projetos.css e js/projetos.js). Sem JavaScript, o filtro some e todos aparecem.
+     data-categoria usa os mesmos valores dos botões e dos links "Ver exemplos": site, sistema, aplicativo, automacao. -->
+<section class="secao clara" id="projetos" aria-labelledby="projetos-titulo">
+  <div class="wrap">
+    <div class="cabeca-secao" data-surge>
+      <span class="rotulo">Projetos</span>
+      <h2 id="projetos-titulo">Projetos desenvolvidos</h2>
+    </div>
+
+    <div class="pj-filtros" role="group" aria-label="Filtrar projetos por tipo" data-surge>
+      <button class="pj-filtro" type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button class="pj-filtro" type="button" data-filtro="site" aria-pressed="false">Sites</button>
+      <button class="pj-filtro" type="button" data-filtro="sistema" aria-pressed="false">Sistemas web</button>
+      <button class="pj-filtro" type="button" data-filtro="aplicativo" aria-pressed="false">Aplicativos</button>
+      <button class="pj-filtro" type="button" data-filtro="automacao" aria-pressed="false">Automações</button>
+    </div>
+    <p class="so-leitor pj-status" role="status" aria-live="polite"></p>
+
+    <ul class="pj-grade">
+      <li class="pj-item" data-categoria="sistema" data-surge>
+        <div class="pj-imagem">
+          <img src="img/projetos/closet.webp" width="1200" height="750" loading="lazy" alt="Painel do Closet com os totais do estoque, as vendas do mês e a lista de estoque baixo">
+        </div>
+        <div class="pj-corpo">
+          <div class="pj-nome"><img src="img/icones/closet.webp" width="128" height="128" alt=""><h3>Closet</h3></div>
+          <p class="pj-tipo">Sistema web</p>
+          <p>Sistema para lojas de roupas, com estoque por tamanho e cor, vendas, provisórias e relatórios.</p>
+          <p class="nota">Tela com dados de demonstração.</p>
+          <a class="link-seta" href="https://thekaoz.github.io/closet/" target="_blank" rel="noopener">Ver o Closet <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+
+      <li class="pj-item" data-categoria="sistema" data-surge>
+        <div class="pj-imagem">
+          <img src="img/projetos/patio.webp" width="1200" height="750" loading="lazy" alt="Quadro dos carros do Pátio no celular, ao lado da página em que o cliente acompanha o serviço">
+        </div>
+        <div class="pj-corpo">
+          <div class="pj-nome"><img src="img/icones/patio.webp" width="128" height="128" alt=""><h3>Pátio</h3></div>
+          <p class="pj-tipo">Sistema web</p>
+          <p>Sistema para estéticas automotivas, com ordens de serviço, quadro dos carros no pátio com a etapa e o prazo de cada um, caixa do dia e contas a pagar. O cliente acompanha o serviço por um link.</p>
+          <p class="nota">Telas com dados de demonstração.</p>
+          <a class="link-seta" href="https://patio-estetica.netlify.app/" target="_blank" rel="noopener">Ver o Pátio <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+
+      <li class="pj-item" data-categoria="aplicativo" data-surge>
+        <div class="pj-imagem">
+          <img src="img/projetos/prato-nutri.webp" width="1200" height="750" loading="lazy" alt="Prato Nutri: um prato com as calorias, as proteínas e os carboidratos da refeição">
+        </div>
+        <div class="pj-corpo">
+          <div class="pj-nome"><img src="img/icones/prato-nutri.webp" width="128" height="128" alt=""><h3>Prato Nutri</h3></div>
+          <p class="pj-tipo">Aplicativo Android</p>
+          <p>Aplicativo com tabela nutricional e registro das refeições do dia. Gratuito na Google Play.</p>
+          <a class="link-seta" href="https://thekaoz.github.io/prato-nutri/" target="_blank" rel="noopener">Ver o Prato Nutri <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
+
+      <li class="pj-item" data-categoria="aplicativo" data-surge>
+        <div class="pj-imagem">
+          <img src="img/projetos/controle-gastos.webp" width="1200" height="750" loading="lazy" alt="Controle de Gastos: despesas, cartões e as faturas dos próximos meses">
+          <!-- Faixa de teste fechado: sai quando o aplicativo for para a produção na Google Play. -->
+          <div class="faixa-area">
+            <div class="faixa">
+              <span aria-hidden="true">Em teste fechado na Google Play</span><span class="sep" aria-hidden="true"></span>
+              <span>Em teste fechado na Google Play</span>
+              <span class="sep" aria-hidden="true"></span><span aria-hidden="true">Em teste fechado na Google Play</span>
             </div>
           </div>
-        </details>
+        </div>
+        <div class="pj-corpo">
+          <div class="pj-nome"><img src="img/icones/controle-gastos.webp" width="128" height="128" alt=""><h3>Controle de Gastos</h3></div>
+          <p class="pj-tipo">Aplicativo Android</p>
+          <p>Aplicativo de registro de despesas, receitas e cartões, com a previsão dos próximos meses. Cada compra parcelada é distribuída nas faturas seguintes do cartão.</p>
+        </div>
+      </li>
 
-        <details class="servico">
-          <summary><span class="t">Automações</span><span class="seta" aria-hidden="true"></span><span class="d">Robôs que fazem tarefas repetitivas no computador, como o envio de mensagens pelo WhatsApp.</span></summary>
-          <div class="exemplo">
-            <img src="/img/whatsrobo-disparo.webp" width="1366" height="768" loading="lazy" alt="Tela de disparo do WhatsRobô com contatos selecionados e templates em rodízio">
-            <div class="nome">WhatsRobô</div>
-            <p>Robô que envia mensagens pelo WhatsApp para listas de contatos, com intervalo aleatório entre os envios.</p>
-            <p class="nota">Tela com dados de demonstração.</p>
-            <a class="link" href="https://thekaoz.github.io/whatsrobo/" target="_blank" rel="noopener">Ver o WhatsRobô →</a>
-          </div>
-        </details>
+      <li class="pj-item" data-categoria="automacao" data-surge>
+        <div class="pj-imagem">
+          <img src="img/projetos/whatsrobo.webp" width="1200" height="750" loading="lazy" alt="Tela de disparo do WhatsRobô com os contatos selecionados e as mensagens em rodízio">
+        </div>
+        <div class="pj-corpo">
+          <div class="pj-nome"><img src="img/icones/whatsrobo.webp" width="128" height="128" alt=""><h3>WhatsRobô</h3></div>
+          <p class="pj-tipo">Automação</p>
+          <p>Robô que envia mensagens pelo WhatsApp para listas de contatos, com intervalo aleatório entre os envios.</p>
+          <p class="nota">Tela com dados de demonstração.</p>
+          <a class="link-seta" href="https://thekaoz.github.io/whatsrobo/" target="_blank" rel="noopener">Ver o WhatsRobô <span aria-hidden="true">→</span></a>
+        </div>
+      </li>
 
+      <li class="pj-item" data-categoria="site" data-surge>
+        <div class="pj-imagem">
+          <img src="img/projetos/hypelab.webp" width="1200" height="750" loading="lazy" alt="Topo do site da Hype Lab, com o título Vídeos de empresas para as redes sociais">
+        </div>
+        <div class="pj-corpo">
+          <div class="pj-nome"><h3>Site da Hype Lab</h3></div>
+          <p class="pj-tipo">Site</p>
+          <p>Site da Hype Lab, empresa de gravação e edição de vídeos, com os serviços, o portfólio e o pedido de orçamento pelo WhatsApp.</p>
+          <!-- RESERVADO: link "Ver o site" (link-seta, igual aos outros cartões) quando o domínio da Hype Lab for comprado. -->
+        </div>
+      </li>
+
+      <li class="pj-item pj-chamada" data-sempre data-surge>
+        <div>
+          <span class="rotulo">Projeto novo</span>
+          <h3>Um projeto para a sua empresa</h3>
+          <p>O orçamento é feito pelo WhatsApp, a partir do que a empresa precisa.</p>
+        </div>
+        <a class="btn" href="#contato">Pedir orçamento</a>
+      </li>
+    </ul>
+    <p class="pj-vazia nota" hidden>Nenhum projeto deste tipo.</p>
+  </div>
+</section>
+
+<!-- TELAS: carrossel de telas de celular (css/projetos.css e js/projetos.js). -->
+<section class="secao alt" id="telas" aria-labelledby="telas-titulo">
+  <div class="wrap">
+    <div class="cabeca-secao" data-surge>
+      <span class="rotulo">Telas</span>
+      <h2 id="telas-titulo">Telas no celular</h2>
+      <p class="lede">Telas do Pátio e do Controle de Gastos, com dados de demonstração.</p>
+    </div>
+  </div>
+  <div class="pf-carrossel" role="region" aria-roledescription="carrossel" aria-label="Telas dos projetos" data-surge>
+    <ul class="pf-pista" tabindex="0" aria-label="Telas">
+      <li class="pf-cartao">
+        <figure>
+          <div class="pf-celular"><img src="img/telas/patio-quadro.webp" width="450" height="900" loading="lazy" alt="Quadro do Pátio com os carros separados por etapa e o prazo de cada um"></div>
+          <figcaption><strong>Pátio</strong><span>Quadro dos carros</span></figcaption>
+        </figure>
+      </li>
+      <li class="pf-cartao">
+        <figure>
+          <div class="pf-celular"><img src="img/telas/gastos-lancamento.webp" width="450" height="900" loading="lazy" alt="Tipos de lançamento do Controle de Gastos: despesa, dívida existente, conta mensal, assinatura e receitas"></div>
+          <figcaption><strong>Controle de Gastos</strong><span>Novo lançamento</span></figcaption>
+        </figure>
+      </li>
+      <li class="pf-cartao">
+        <figure>
+          <div class="pf-celular"><img src="img/telas/patio-caixa.webp" width="450" height="900" loading="lazy" alt="Caixa do dia no Pátio, com as entradas, as saídas e o saldo"></div>
+          <figcaption><strong>Pátio</strong><span>Caixa do dia</span></figcaption>
+        </figure>
+      </li>
+      <li class="pf-cartao">
+        <figure>
+          <div class="pf-celular"><img src="img/telas/patio-acompanhamento.webp" width="450" height="900" loading="lazy" alt="Página em que o cliente acompanha a etapa do serviço e a previsão de entrega"></div>
+          <figcaption><strong>Pátio</strong><span>Acompanhamento do serviço</span></figcaption>
+        </figure>
+      </li>
+      <li class="pf-cartao">
+        <figure>
+          <div class="pf-celular"><img src="img/telas/gastos-ajustes.webp" width="450" height="900" loading="lazy" alt="Ajustes do Controle de Gastos, com aparência, compartilhamento, cópia de segurança e bloqueio por PIN"></div>
+          <figcaption><strong>Controle de Gastos</strong><span>Ajustes</span></figcaption>
+        </figure>
+      </li>
+      <li class="pf-cartao">
+        <figure>
+          <div class="pf-celular"><img src="img/telas/patio-historico.webp" width="450" height="900" loading="lazy" alt="Ficha de um carro no Pátio, com o cliente e o histórico de ordens de serviço"></div>
+          <figcaption><strong>Pátio</strong><span>Histórico do carro</span></figcaption>
+        </figure>
+      </li>
+    </ul>
+    <div class="wrap pf-controles">
+      <p class="pf-contador"><span class="so-leitor">Mostrando </span><span class="pf-contagem">1 de 6</span></p>
+      <div class="pf-barra" aria-hidden="true"><span class="pf-barra-marca"></span></div>
+      <div class="pf-botoes">
+        <button class="pf-seta pf-anterior" type="button" aria-label="Tela anterior" aria-disabled="true"><span class="pf-seta-icone" aria-hidden="true"></span></button>
+        <button class="pf-seta pf-proximo" type="button" aria-label="Próxima tela"><span class="pf-seta-icone" aria-hidden="true"></span></button>
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <section class="bloco" id="parceria">
-      <h2>Parceria com a Hype Lab</h2>
+<!-- PARCERIA: o quadro da Hype Lab usa as cores e a fonte da marca dela (css/blocos.css). -->
+<section class="secao clara" id="parceria" aria-labelledby="parceria-titulo">
+  <div class="wrap">
+    <div class="hl-cabeca" data-surge>
+      <span class="rotulo">Parceria</span>
+      <h2 id="parceria-titulo">Parceria com a Hype Lab</h2>
       <p class="lede">A Hype Lab grava e edita vídeos de empresas para as redes sociais. As duas empresas trabalham em parceria e indicam uma à outra. Cada serviço tem orçamento próprio, feito pela empresa que o realiza.</p>
-      <a class="link" href="#hype-lab">Ver a Hype Lab →</a>
-    </section>
+    </div>
 
-    <section class="bloco" id="orcamento">
-      <h2>Pedir orçamento</h2>
-      <ol class="passos">
-        <li>Preencha o nome, a empresa e o serviço.</li>
-        <li>O WhatsApp abre com a mensagem pronta.</li>
-        <li>O orçamento é enviado pelo WhatsApp.</li>
-      </ol>
-
-      <!-- data-pagina vai no evento do pixel e data-nome-pagina na mensagem; páginas de anúncio futuras usam o mesmo script. -->
-      <form id="form-orcamento" data-pagina="inicio" data-nome-pagina="Início" autocomplete="on">
-        <label class="campo">Nome
-          <input type="text" name="nome" autocomplete="name" required maxlength="60" pattern=".*\S.*">
-        </label>
-        <label class="campo">Nome da empresa
-          <input type="text" name="empresa" autocomplete="organization" required maxlength="60" pattern=".*\S.*">
-        </label>
-        <fieldset>
-          <legend>Serviço</legend>
-          <label class="opcao"><input type="radio" name="servico" value="site" required><span>Site</span></label>
-          <label class="opcao"><input type="radio" name="servico" value="sistema"><span>Sistema web</span></label>
-          <label class="opcao"><input type="radio" name="servico" value="aplicativo"><span>Aplicativo Android</span></label>
-          <label class="opcao"><input type="radio" name="servico" value="automacao"><span>Automação</span></label>
-          <label class="opcao"><input type="radio" name="servico" value="outro"><span>Outro projeto</span></label>
-        </fieldset>
-        <button class="btn" type="submit">Enviar pelo WhatsApp</button>
-        <p class="erro-form" id="erro-form" role="alert"></p>
-        <p class="aviso-form">A mensagem só é enviada quando você toca em enviar no WhatsApp. Esta página não grava os dados do formulário.</p>
-      </form>
-      <noscript>
-        <p class="aviso-form">O formulário precisa de JavaScript. Também é possível falar direto pelo <a href="https://wa.me/5562993198024">WhatsApp</a>.</p>
-      </noscript>
-    </section>
-
+    <article class="hl-painel" aria-label="Hype Lab" data-surge>
+      <div class="hl-marca">
+        <!-- Logo da Hype Lab: o "a" é um frasco com líquido dourado. O leitor de tela lê o texto escondido. -->
+        <p class="hl-logo"><span class="so-leitor">Hype Lab</span><span aria-hidden="true">Hype L<svg class="frasco" viewBox="0 9 154 95"><path class="frasco-liquido" d="M29 73H101L118 94H12Z"/><path fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" d="M46 19V52L12 94H118L84 52V19"/><path stroke="currentColor" stroke-width="12" stroke-linecap="round" d="M39 19H140"/><rect fill="currentColor" x="126" y="19" width="22" height="81"/></svg>b</span></p>
+        <p>Gravação e edição de vídeos de empresas para as redes sociais.</p>
+      </div>
+      <!-- RESERVADO: texto provisório, igual ao site da Hype Lab; mudou lá, muda aqui. -->
+      <ul class="hl-servicos">
+        <li>
+          <h4>Gravação de vídeos</h4>
+          <p>A equipe vai até a empresa do cliente e grava os vídeos no local.</p>
+        </li>
+        <li>
+          <h4>Edição para Reels e Stories</h4>
+          <p>Os vídeos gravados são editados no formato das redes sociais.</p>
+        </li>
+        <li>
+          <h4>Gestão das redes sociais</h4>
+          <p>Planejamento do conteúdo e postagem dos vídeos nas redes da empresa.</p>
+        </li>
+      </ul>
+      <div class="hl-acoes">
+        <!-- RESERVADO: botão para o site da Hype Lab quando o domínio dela for comprado. -->
+        <a class="btn" href="https://www.instagram.com/hypelaab/" target="_blank" rel="noopener noreferrer">Ver a Hype Lab no Instagram</a>
+      </div>
+    </article>
   </div>
+</section>
 
-  <div id="hype-lab" class="painel-hype" role="tabpanel" aria-labelledby="aba-hype">
+<!-- PERGUNTAS: lista com details e summary. Abre e fecha sem JavaScript (css/projetos.css). -->
+<section class="secao" id="perguntas" aria-labelledby="perguntas-titulo">
+  <div class="wrap">
+    <div class="pg-grade">
+      <div class="cabeca-secao" data-surge>
+        <span class="rotulo">Perguntas</span>
+        <h2 id="perguntas-titulo">Perguntas frequentes</h2>
+      </div>
 
-    <section class="hero">
-      <div class="tag">VÍDEOS PARA AS REDES SOCIAIS</div>
-      <h1>Hype Lab <span class="selo">Em breve</span></h1>
-      <p>Gravação e edição de vídeos de empresas para as redes sociais. O site da Hype Lab está em preparação, e os trabalhos estão no Instagram.</p>
-      <a class="btn secundario" href="https://www.instagram.com/hypelaab/" target="_blank" rel="noopener noreferrer">Ver no Instagram</a>
-    </section>
+      <div data-surge>
+        <div class="pg-lista">
+          <details class="pg-item" open>
+            <summary><h3>Como pedir um orçamento?</h3><span class="seta" aria-hidden="true"></span></summary>
+            <div class="pg-resposta">
+              <p>Pelo formulário da seção Pedir orçamento, nesta página. Depois de preencher o nome, a empresa e o serviço, o WhatsApp abre com a mensagem pronta e o orçamento é enviado por lá.</p>
+            </div>
+          </details>
 
-    <section class="bloco" id="parceria-hype">
-      <h2>Parceria</h2>
-      <p class="lede">As duas empresas trabalham em parceria e indicam uma à outra. Cada serviço tem orçamento próprio, feito pela empresa que o realiza.</p>
-      <a class="link" href="#nos">Ver sites, sistemas, aplicativos e automações →</a>
-    </section>
+          <details class="pg-item">
+            <summary><h3>Quanto custa?</h3><span class="seta" aria-hidden="true"></span></summary>
+            <div class="pg-resposta">
+              <p>O valor depende do projeto e é informado no orçamento.</p>
+            </div>
+          </details>
 
+          <details class="pg-item">
+            <summary><h3>Qual é o prazo?</h3><span class="seta" aria-hidden="true"></span></summary>
+            <div class="pg-resposta">
+              <p>O prazo depende do tamanho do projeto e é informado junto com o orçamento.</p>
+            </div>
+          </details>
+
+          <details class="pg-item">
+            <summary><h3>Os sistemas funcionam no celular?</h3><span class="seta" aria-hidden="true"></span></summary>
+            <div class="pg-resposta">
+              <p>Sim. Os sistemas web são acessados pelo navegador, no computador e no celular.</p>
+            </div>
+          </details>
+
+          <details class="pg-item">
+            <summary><h3>O aplicativo é publicado na Google Play?</h3><span class="seta" aria-hidden="true"></span></summary>
+            <div class="pg-resposta">
+              <p>Sim. O serviço de aplicativo Android inclui a publicação na Google Play.</p>
+            </div>
+          </details>
+
+          <details class="pg-item">
+            <summary><h3>A Creative Circuit faz vídeos?</h3><span class="seta" aria-hidden="true"></span></summary>
+            <div class="pg-resposta">
+              <p>Os vídeos são feitos pela Hype Lab, empresa parceira da Creative Circuit, que grava e edita vídeos de empresas para as redes sociais. <a href="#parceria">Ver a parceria</a>.</p>
+            </div>
+          </details>
+        </div>
+
+        <a class="link-seta pg-fim" href="#contato">Pedir orçamento <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
   </div>
+</section>
 
+<!-- ORÇAMENTO: o formulário abre o WhatsApp com a mensagem pronta (js/orcamento.js). -->
+<section class="secao areia contato" id="contato" aria-labelledby="contato-titulo">
+  <div class="wrap">
+    <div class="grade duas">
+      <div data-surge>
+        <span class="rotulo">Orçamento</span>
+        <h2 id="contato-titulo">Pedir orçamento</h2>
+        <ol class="passos">
+          <li>Preencha o nome, a empresa e o serviço.</li>
+          <li>O WhatsApp abre com a mensagem pronta.</li>
+          <li>O orçamento é enviado pelo WhatsApp.</li>
+        </ol>
+      </div>
+      <div class="cartao" data-surge>
+        <!-- data-pagina vai no evento do pixel e data-nome-pagina na mensagem. -->
+        <form class="formulario" id="form-orcamento" data-pagina="inicio" data-nome-pagina="Início" autocomplete="on">
+          <label class="campo">Nome
+            <input type="text" name="nome" autocomplete="name" required maxlength="60" pattern=".*\S.*">
+          </label>
+          <label class="campo">Nome da empresa
+            <input type="text" name="empresa" autocomplete="organization" required maxlength="60" pattern=".*\S.*">
+          </label>
+          <fieldset>
+            <legend>Serviço</legend>
+            <!-- Os valores são os mesmos do js/orcamento.js (CONFIG.servicos). -->
+            <label class="opcao"><input type="radio" name="servico" value="site" required><span>Site</span></label>
+            <label class="opcao"><input type="radio" name="servico" value="sistema"><span>Sistema web</span></label>
+            <label class="opcao"><input type="radio" name="servico" value="aplicativo"><span>Aplicativo Android</span></label>
+            <label class="opcao"><input type="radio" name="servico" value="automacao"><span>Automação</span></label>
+            <label class="opcao"><input type="radio" name="servico" value="outro"><span>Outro projeto</span></label>
+          </fieldset>
+          <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+          <p class="erro-form" id="erro-form" role="alert"></p>
+          <p class="aviso-form">A mensagem só é enviada quando você toca em enviar no WhatsApp. Esta página não grava os dados do formulário.</p>
+        </form>
+        <noscript>
+          <p class="aviso-form">O formulário precisa de JavaScript. O pedido também pode ser feito pelo <a href="https://wa.me/5562993198024">WhatsApp</a>.</p>
+        </noscript>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
   <details class="privacidade" id="privacidade">
     <summary>Privacidade <span class="seta" aria-hidden="true"></span></summary>
     <div class="conteudo">
@@ -321,29 +584,53 @@
       <p id="escolha-cookies">A escolha fica salva neste navegador. <button type="button" class="link-botao" id="rever-cookies">Rever a escolha de cookies</button></p>
     </div>
   </details>
-
-  <footer>
-    <div class="grade">
-      <div class="cartao">
-        <div class="marca"><img class="simbolo" src="/img/simbolo.svg" alt="" width="28" height="28">Creative Circuit</div>
-        <p>Sites, sistemas, aplicativos e automações. Responsável: João Victor.</p>
-        <div class="links">
-          <a href="https://wa.me/5562993198024" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-          <a href="mailto:jvmartins71@gmail.com">E-mail</a>
-        </div>
-      </div>
-      <div class="cartao">
-        <div class="marca">Hype Lab <span class="selo">Em breve</span></div>
-        <p>Gravação e edição de vídeo.</p>
-        <div class="links">
-          <a href="#hype-lab">Ver a Hype Lab</a>
-          <a href="https://www.instagram.com/hypelaab/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        </div>
-      </div>
-    </div>
-  </footer>
+</div>
 
 </main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div class="grade">
+      <div>
+        <div class="marca"><img class="simbolo" src="img/simbolo.svg" alt="" width="36" height="36">Creative Circuit</div>
+        <p>Sites, sistemas, aplicativos e automações. Responsável: João Victor.</p>
+      </div>
+      <div>
+        <h3>Página</h3>
+        <ul>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#projetos">Projetos</a></li>
+          <li><a href="#como-funciona">Como funciona</a></li>
+          <li><a href="#perguntas">Perguntas</a></li>
+          <li><a href="#privacidade">Privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contato</h3>
+        <ul>
+          <li><a href="https://wa.me/5562993198024" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
+          <li><a href="mailto:jvmartins71@gmail.com">E-mail</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Parceria</h3>
+        <ul>
+          <li><a href="#parceria">Hype Lab</a>: gravação e edição de vídeo.</li>
+          <li><a href="https://www.instagram.com/hypelaab/" target="_blank" rel="noopener noreferrer">Instagram da Hype Lab</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fim">© 2026 Creative Circuit</p>
+  </div>
+</footer>
+
+<!-- O js/orcamento.js troca o endereço pelo link do WhatsApp com a mensagem pronta. Sem JavaScript, leva ao formulário. -->
+<a class="flutuante" id="whatsapp-flutuante" href="#contato" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M20 11.5a8 8 0 0 1-11.8 7.05L4 20l1.45-4.1A8 8 0 1 1 20 11.5z"/>
+    <path d="M9 9.5c0 2.8 2.2 5 5 5"/>
+  </svg>
+</a>
 
 <div class="cookies" id="aviso-cookies" hidden>
   <div class="wrap">

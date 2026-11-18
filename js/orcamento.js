@@ -1,5 +1,5 @@
-// Formulário de orçamento: monta a mensagem e abre o WhatsApp de quem atende o serviço escolhido.
-// O Meta Pixel só carrega depois que a pessoa aceita os cookies.
+// Formulário de orçamento: monta a mensagem e abre o WhatsApp da Creative Circuit.
+// O botão flutuante abre o WhatsApp com uma mensagem curta. O Meta Pixel só carrega depois que a pessoa aceita os cookies.
 // O site não tem servidor: nada do formulário é gravado aqui, e o nome e a empresa não vão para a Meta.
 (function () {
   'use strict';
@@ -7,11 +7,11 @@
   var CONFIG = {
     // ID do pixel (Gerenciador de Eventos da Meta). Vazio = sem pixel e sem aviso de cookies.
     pixelId: '',
-    // Números com 55 + DDD, só dígitos. Quando o site da Hype Lab entrar, o número dela entra aqui.
+    // Números com 55 + DDD, só dígitos. Vazio, o formulário avisa e o botão flutuante leva ao formulário.
     whatsapp: {
       empresa: '5562993198024'
     },
-    // Cada serviço do formulário: como aparece na mensagem e para qual número vai.
+    // Cada serviço do formulário: como aparece na mensagem e para qual número vai. Os valores são os do index.html.
     servicos: {
       site: { texto: 'um site', destino: 'empresa' },
       sistema: { texto: 'um sistema web', destino: 'empresa' },
@@ -53,6 +53,12 @@
     window.fbq('track', 'PageView');
   }
 
+  // Com o aviso aberto, o botão flutuante sobe para não ficar por baixo dele.
+  function mostrarAviso(aviso, mostrar) {
+    aviso.hidden = !mostrar;
+    document.body.classList.toggle('com-aviso', mostrar);
+  }
+
   function iniciarCookies() {
     var aviso = document.getElementById('aviso-cookies');
     var rever = document.getElementById('rever-cookies');
@@ -60,26 +66,25 @@
       // Sem pixel não há cookie de anúncio, então não há o que perguntar nem escolha para rever.
       var frase = document.getElementById('escolha-cookies');
       if (frase) frase.hidden = true;
-      else if (rever) rever.hidden = true;
       return;
     }
     var escolha = lerEscolha();
     if (escolha === 'aceito') carregarPixel();
-    else if (escolha !== 'recusado' && aviso) aviso.hidden = false;
+    else if (escolha !== 'recusado' && aviso) mostrarAviso(aviso, true);
 
     document.getElementById('aceitar-cookies').addEventListener('click', function () {
       gravarEscolha('aceito');
-      aviso.hidden = true;
+      mostrarAviso(aviso, false);
       if (window.fbq) window.fbq('consent', 'grant'); else carregarPixel();
     });
     document.getElementById('recusar-cookies').addEventListener('click', function () {
       gravarEscolha('recusado');
-      aviso.hidden = true;
+      mostrarAviso(aviso, false);
       if (window.fbq) window.fbq('consent', 'revoke');
     });
     if (rever) rever.addEventListener('click', function () {
       gravarEscolha(null);
-      aviso.hidden = false;
+      mostrarAviso(aviso, true);
     });
   }
 
@@ -89,16 +94,10 @@
     return valor.replace(/[^\w-]/g, '').slice(0, 40);
   }
 
-  function montarMensagem(nome, empresa, servico, pagina) {
-    var linhas = [
-      'Olá. Meu nome é ' + nome + ', da empresa ' + empresa + '.',
-      'Gostaria de um orçamento para ' + CONFIG.servicos[servico].texto + '.',
-      '',
-      'Página: ' + pagina
-    ];
+  function linkWhatsApp(numero, linhas) {
     var campanha = lerCampanha();
     if (campanha) linhas.push('Campanha: ' + campanha);
-    return linhas.join('\n');
+    return 'https://wa.me/' + numero + '?text=' + encodeURIComponent(linhas.join('\n'));
   }
 
   function iniciarFormulario() {
@@ -118,8 +117,12 @@
         erro.textContent = 'Não foi possível abrir o WhatsApp: número não configurado.';
         return;
       }
-      var texto = montarMensagem(nome, empresa, servico, form.dataset.nomePagina);
-      var url = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(texto);
+      var url = linkWhatsApp(numero, [
+        'Olá. Meu nome é ' + nome + ', da empresa ' + empresa + '.',
+        'Gostaria de um orçamento para ' + CONFIG.servicos[servico].texto + '.',
+        '',
+        'Página: ' + form.dataset.nomePagina
+      ]);
 
       if (window.fbq) {
         // Só a página e o serviço vão no evento; nome e empresa ficam fora.
@@ -132,9 +135,24 @@
     });
   }
 
+  // Botão flutuante: com o número configurado, abre o WhatsApp direto; sem ele, continua levando ao formulário.
+  function iniciarFlutuante() {
+    var botao = document.getElementById('whatsapp-flutuante');
+    var numero = CONFIG.whatsapp.empresa;
+    if (!botao || !numero) return;
+    botao.href = linkWhatsApp(numero, ['Olá. Gostaria de um orçamento.', '', 'Página: Início (botão do WhatsApp)']);
+    botao.target = '_blank';
+    botao.rel = 'noopener noreferrer';
+    // Contato direto conta separado do Lead, que fica só para o formulário.
+    botao.addEventListener('click', function () {
+      if (window.fbq) window.fbq('track', 'Contact', { content_name: 'botao-whatsapp' });
+    });
+  }
+
   function iniciar() {
     iniciarCookies();
     iniciarFormulario();
+    iniciarFlutuante();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);

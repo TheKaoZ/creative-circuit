@@ -1,0 +1,151 @@
+/* PROJETOS, TELAS E PERGUNTAS.
+   Cada regra está presa ao id da seção (#projetos, #telas, #perguntas) e as classes levam prefixo:
+   pj- (grade de projetos com filtro), pf- (carrossel de telas de celular) e pg- (perguntas). */
+
+
+/* ============================================================
+   PROJETOS: grade com filtro por tipo (fundo creme)
+   ============================================================ */
+
+#projetos .pj-filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+#projetos .pj-filtro {
+  min-height: 46px; padding: 0 20px; border-radius: 999px; cursor: pointer; font-weight: 700; font-size: .95rem;
+  border: 1.5px solid var(--borda); background: transparent; color: var(--noite); transition: background-color .15s ease, color .15s ease, border-color .15s ease;
+}
+#projetos .pj-filtro:hover { border-color: var(--noite); }
+#projetos .pj-filtro[aria-pressed="true"] { background: var(--noite); border-color: var(--noite); color: var(--creme); }
+/* Sem JavaScript o filtro não funciona: some, e todos os projetos aparecem. */
+html:not(.js) #projetos .pj-filtros { display: none; }
+
+#projetos .pj-grade { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 720px) { #projetos .pj-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } }
+@media (min-width: 1024px) { #projetos .pj-grade { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#projetos .pj-item { display: flex; flex-direction: column; border-radius: var(--raio); overflow: hidden; background: var(--areia); transition: transform .25s ease, box-shadow .25s ease; }
+@media (hover: hover) { #projetos .pj-item:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(15, 22, 20, .14); } }
+#projetos .pj-item.entrando { animation: pj-entra .35s ease both; }
+@keyframes pj-entra { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+#projetos .pj-imagem { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: var(--noite-3); }
+#projetos .pj-imagem img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+@media (hover: hover) { #projetos .pj-item:hover .pj-imagem img { transform: scale(1.03); } }
+#projetos .pj-corpo { display: flex; flex-direction: column; align-items: flex-start; flex: 1; padding: 20px 22px 22px; }
+#projetos .pj-nome { display: flex; align-items: center; gap: 12px; }
+#projetos .pj-nome img { flex: none; width: 36px; height: 36px; border-radius: 10px; }
+#projetos .pj-tipo { margin-top: 12px; font-family: var(--fonte-mono); font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--verde-texto); }
+#projetos .pj-corpo p { margin-top: 8px; color: var(--texto-suave); font-size: .97rem; }
+#projetos .pj-corpo .nota { font-size: .82rem; }
+#projetos .pj-corpo .link-seta { margin-top: auto; padding-top: 16px; min-height: 44px; }
+
+/* Faixa de obra amarela e preta sobre a imagem: projeto em teste fechado na Google Play. */
+#projetos .faixa-area { position: absolute; left: 0; right: 0; bottom: 14px; overflow: hidden; padding: 14px 0; }
+#projetos .faixa {
+  display: flex; justify-content: center; align-items: center; margin: 0 -24px; padding: 11px 0; transform: rotate(-2.5deg);
+  background:
+    repeating-linear-gradient(-45deg, #111 0 7px, #F5C518 7px 14px) top / 100% 5px no-repeat,
+    repeating-linear-gradient(-45deg, #111 0 7px, #F5C518 7px 14px) bottom / 100% 5px no-repeat,
+    #F5C518;
+  color: #111; font-weight: 800; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .45);
+}
+#projetos .faixa span { flex: none; }
+#projetos .faixa .sep { width: 7px; height: 7px; margin: 0 16px; background: #111; transform: rotate(45deg); }
+
+/* Cartão de chamada: sempre visível, em qualquer filtro. */
+#projetos .pj-chamada { justify-content: space-between; gap: 24px; padding: 28px 24px; background: var(--noite); color: var(--creme); position: relative; isolation: isolate; }
+#projetos .pj-chamada::before { content: ''; position: absolute; z-index: -1; width: 360px; height: 360px; right: -160px; bottom: -180px; border-radius: 50%; background: radial-gradient(circle, rgba(62, 207, 142, .32) 0%, rgba(62, 207, 142, 0) 68%); }
+#projetos .pj-chamada .rotulo { color: var(--verde); }
+#projetos .pj-chamada h3 { font-size: 1.6rem; }
+#projetos .pj-chamada p { margin-top: 10px; color: var(--creme-suave); }
+#projetos .pj-chamada .btn { align-self: flex-start; background: var(--verde); color: var(--noite); }
+#projetos .pj-chamada :focus-visible { outline-color: var(--verde); }
+@media (hover: hover) { #projetos .pj-chamada:hover { box-shadow: 0 18px 36px rgba(15, 22, 20, .3); } }
+/* O js/projetos.js estica o cartão até o fim da última linha da grade e marca .larga quando ele ocupa mais de uma coluna.
+   Sem JS, todos os projetos aparecem e o cartão ocupa a linha inteira. */
+@media (min-width: 720px) {
+  html:not(.js) #projetos .pj-chamada { grid-column: 1 / -1; }
+  #projetos .pj-chamada.larga, html:not(.js) #projetos .pj-chamada { flex-direction: row; align-items: center; padding: 36px 40px; }
+  #projetos .pj-chamada.larga .btn, html:not(.js) #projetos .pj-chamada .btn { align-self: center; flex: none; }
+}
+#projetos .pj-vazia { margin-top: 8px; }
+
+
+/* ============================================================
+   TELAS: carrossel de telas de celular (fundo escuro)
+   ============================================================ */
+
+/* Alinha a primeira tela com o resto da página: no celular é a margem lateral; na tela larga, a margem do .wrap. */
+#telas .pf-carrossel { --pf-borda: var(--lateral); --pf-vao: 16px; margin-top: 8px; }
+
+/* A pista rola de lado e encaixa tela por tela (scroll-snap). A barra de rolagem fica escondida: os botões e a barra de progresso a substituem. */
+#telas .pf-pista {
+  list-style: none; display: flex; gap: var(--pf-vao);
+  padding: 8px var(--pf-borda) 12px; scroll-padding-inline: var(--pf-borda);
+  overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+#telas .pf-pista::-webkit-scrollbar { display: none; }
+#telas .pf-pista:focus-visible { outline-offset: -3px; border-radius: var(--raio); }
+
+/* Celular: uma tela inteira e um pedaço da próxima. */
+#telas .pf-cartao { flex: 0 0 min(calc(100% - 110px), 240px); scroll-snap-align: start; }
+#telas .pf-celular { padding: 6px; border-radius: 30px; background: #070B0A; border: 1px solid #33443D; box-shadow: 0 18px 40px rgba(0, 0, 0, .45); transition: transform .25s ease, box-shadow .25s ease; }
+@media (hover: hover) {
+  #telas .pf-cartao:hover .pf-celular { transform: translateY(-6px); box-shadow: 0 26px 50px rgba(0, 0, 0, .55), 0 0 0 1px rgba(62, 207, 142, .35); }
+}
+#telas .pf-celular img { width: 100%; height: auto; aspect-ratio: 1 / 2; object-fit: cover; object-position: top; border-radius: 24px; background: var(--noite-3); }
+#telas figcaption { display: flex; flex-direction: column; gap: 2px; padding: 14px 4px 0; }
+#telas figcaption strong { font-family: var(--fonte-titulo); font-weight: 500; font-size: 1.1rem; }
+#telas figcaption span { font-size: .88rem; color: var(--creme-suave); }
+@media (min-width: 720px) {
+  #telas .pf-carrossel { --pf-borda: max(var(--lateral), calc((100% - var(--largura)) / 2 + var(--lateral))); --pf-vao: 20px; }
+  #telas .pf-cartao { flex-basis: 240px; }
+}
+/* Tela larga: a pista fica dentro da largura do conteúdo e mostra 4 telas por vez. */
+@media (min-width: 1024px) {
+  #telas .pf-carrossel { --pf-borda: 0px; }
+  #telas .pf-pista { max-width: calc(var(--largura) - 2 * var(--lateral)); margin: 0 auto; }
+  #telas .pf-cartao { flex-basis: calc((100% - 3 * var(--pf-vao)) / 4); }
+}
+
+/* Controles: contador, barra de progresso e botões anterior e próximo */
+#telas .pf-controles { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
+#telas .pf-contador { flex: none; min-width: 5.2em; font-family: var(--fonte-mono); font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
+#telas .pf-barra { position: relative; flex: 1; height: 4px; border-radius: 4px; background: var(--borda-escura); overflow: hidden; }
+#telas .pf-barra-marca { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; border-radius: 4px; background: var(--verde); transition: left .2s ease, width .2s ease; }
+#telas .pf-botoes { flex: none; display: flex; gap: 10px; }
+#telas .pf-seta {
+  display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; border-radius: 50%; cursor: pointer;
+  border: 1.5px solid var(--verde); background: transparent; color: var(--verde); transition: background-color .15s ease, color .15s ease, opacity .15s ease;
+}
+#telas .pf-seta:hover { background: var(--verde); color: var(--noite); }
+#telas .pf-seta[aria-disabled="true"] { opacity: .35; cursor: default; }
+#telas .pf-seta[aria-disabled="true"]:hover { background: transparent; color: var(--verde); }
+#telas .pf-seta-icone { width: 10px; height: 10px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; }
+#telas .pf-proximo .pf-seta-icone { transform: translateX(-2px) rotate(45deg); }
+#telas .pf-anterior .pf-seta-icone { transform: translateX(2px) rotate(-135deg); }
+/* Sem JavaScript os botões não funcionam: os controles somem e a pista rola com o dedo ou a barra. */
+html:not(.js) #telas .pf-controles { display: none; }
+
+
+/* ============================================================
+   PERGUNTAS: lista com linhas finas (fundo escuro)
+   ============================================================ */
+
+#perguntas .pg-grade { display: grid; gap: 8px; }
+/* Tela larga: título à esquerda, que acompanha a rolagem, e a lista à direita. */
+@media (min-width: 1024px) {
+  #perguntas .pg-grade { grid-template-columns: minmax(0, .8fr) minmax(0, 1.5fr); gap: 64px; align-items: start; }
+  #perguntas .cabeca-secao { position: sticky; top: calc(var(--altura-topo) + 24px); margin-bottom: 0; }
+}
+#perguntas .pg-lista { border-bottom: 1px solid var(--borda-escura); }
+#perguntas .pg-item { border-top: 1px solid var(--borda-escura); }
+#perguntas .pg-item summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; padding: 18px 0; }
+#perguntas .pg-item summary::-webkit-details-marker { display: none; }
+#perguntas .pg-item summary h3 { font-size: clamp(1.08rem, 4.2vw, 1.35rem); transition: color .15s ease; }
+#perguntas .pg-item summary:hover h3 { color: var(--verde); }
+#perguntas .pg-resposta { padding: 0 0 24px; }
+#perguntas .pg-resposta p { max-width: 62ch; color: var(--creme-suave); }
+#perguntas .pg-resposta a { color: var(--verde); font-weight: 700; }
+#perguntas .pg-item[open] .pg-resposta { animation: pg-abre .25s ease; }
+@keyframes pg-abre { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+#perguntas .pg-fim { margin-top: 24px; }
