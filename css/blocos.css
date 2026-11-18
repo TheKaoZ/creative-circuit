@@ -44,9 +44,9 @@
 #parceria .hl-painel { position: relative; overflow: hidden; isolation: isolate; background: var(--hl-cacau); color: var(--hl-creme); border-radius: 24px; padding: 28px 22px; box-shadow: 0 24px 50px rgba(42, 32, 27, .25); }
 #parceria .hl-painel::before { content: ''; position: absolute; z-index: -1; width: 520px; height: 520px; top: -300px; right: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(227, 207, 160, .28) 0%, rgba(227, 207, 160, 0) 68%); }
 #parceria .hl-marca { padding-bottom: 22px; border-bottom: 1px solid var(--hl-borda); }
-/* Logo da Hype Lab: o "a" é um frasco Erlenmeyer em SVG, com 1,54 em de largura e a base 0,04 em abaixo da linha do texto. */
+/* Logo da Hype Lab: o "a" é um frasco Erlenmeyer em SVG, da largura de uma letra (1 em) e da altura do L. */
 #parceria .hl-logo { font-family: 'Syne', 'Arial Black', sans-serif; font-weight: 800; font-size: 2rem; line-height: 1.1; letter-spacing: -0.02em; white-space: nowrap; }
-#parceria .hl-logo .frasco { display: inline-block; width: 1.54em; height: .95em; vertical-align: -0.04em; }
+#parceria .hl-logo .frasco { display: inline-block; width: 1em; height: .7em; vertical-align: 0; }
 #parceria .hl-logo .frasco-liquido { fill: var(--hl-dourado); }
 #parceria .hl-marca p:not(.hl-logo) { margin-top: 8px; font-size: 0.95rem; color: var(--hl-creme-suave); }
 #parceria .hl-servicos { list-style: none; display: grid; }
