@@ -70,7 +70,7 @@
     ajustarChamada();
   }
 
-  /* ---------- Telas: botões, contador e barra de progresso do carrossel ---------- */
+  /* ---------- Telas: botões e barra de progresso do carrossel ---------- */
   function iniciarCarrossel() {
     var raiz = document.getElementById('telas');
     if (!raiz) return;
@@ -80,10 +80,7 @@
     var cartoes = Array.prototype.slice.call(pista.children);
     var anterior = raiz.querySelector('.pf-anterior');
     var proximo = raiz.querySelector('.pf-proximo');
-    var contagem = raiz.querySelector('.pf-contagem');
     var marca = raiz.querySelector('.pf-barra-marca');
-    var primeiro = 0;
-    var ultimo = 0;
     var agendado = false;
 
     // Passo de uma tela: largura dela mais o espaço entre as duas.
@@ -95,33 +92,11 @@
       pista.scrollBy({ left: sentido * passo(), behavior: reduzMovimento.matches ? 'auto' : 'smooth' });
     }
 
-    // Telas que aparecem inteiras na pista. Se nenhuma aparece inteira (rolagem no meio), mantém o último resultado.
-    function calcularVisiveis() {
-      var caixa = pista.getBoundingClientRect();
-      var a = -1;
-      var b = -1;
-      cartoes.forEach(function (cartao, i) {
-        var r = cartao.getBoundingClientRect();
-        if (r.left >= caixa.left - 4 && r.right <= caixa.right + 4) {
-          if (a < 0) a = i;
-          b = i;
-        }
-      });
-      if (a >= 0) { primeiro = a; ultimo = b; }
-    }
-
     function atualizar() {
       agendado = false;
-      calcularVisiveis();
       var max = pista.scrollWidth - pista.clientWidth;
       var noInicio = pista.scrollLeft <= 1;
       var noFim = pista.scrollLeft >= max - 1;
-      // Nas pontas, a primeira e a última tela contam como visíveis mesmo se cortadas por poucos pixels.
-      if (noInicio) primeiro = 0;
-      if (noFim) ultimo = cartoes.length - 1;
-      if (contagem) {
-        contagem.textContent = (primeiro === ultimo ? (primeiro + 1) : (primeiro + 1) + ' a ' + (ultimo + 1)) + ' de ' + cartoes.length;
-      }
       if (marca) {
         var total = pista.scrollWidth || 1;
         marca.style.width = Math.min(100, pista.clientWidth / total * 100) + '%';

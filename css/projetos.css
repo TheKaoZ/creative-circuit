@@ -107,9 +107,8 @@ html:not(.js) #projetos .pj-filtros { display: none; }
   #telas .pf-cartao { flex-basis: calc((100% - 3 * var(--pf-vao)) / 4); }
 }
 
-/* Controles: contador, barra de progresso e botões anterior e próximo */
+/* Controles: barra de progresso e botões anterior e próximo */
 #telas .pf-controles { display: flex; align-items: center; gap: 16px; margin-top: 18px; }
-#telas .pf-contador { flex: none; min-width: 5.2em; font-family: var(--fonte-mono); font-weight: 700; font-size: .95rem; font-variant-numeric: tabular-nums; }
 #telas .pf-barra { position: relative; flex: 1; height: 4px; border-radius: 4px; background: var(--borda-escura); overflow: hidden; }
 #telas .pf-barra-marca { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; border-radius: 4px; background: var(--verde); transition: left .2s ease, width .2s ease; }
 #telas .pf-botoes { flex: none; display: flex; gap: 10px; }
