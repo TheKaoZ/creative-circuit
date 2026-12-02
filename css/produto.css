@@ -1,0 +1,38 @@
+/* PÁGINAS DE PRODUTO (closet/, patio/, whatsrobo/).
+   O topo usa o #inicio do css/topo.css e as telas de celular usam o #telas do css/projetos.css.
+   Aqui ficam só as peças próprias destas páginas, com prefixo pd-. */
+
+/* Topo da página de produto: o nome do produto ao lado do ícone, e o h1 um pouco menor que o da página inicial. */
+#inicio .pd-nome { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; font-family: var(--fonte-titulo); font-size: 1.5rem; }
+#inicio .pd-nome img { flex: none; width: 52px; height: 52px; border-radius: 14px; }
+#inicio.pd-topo h1 { max-width: 18ch; font-size: clamp(2.1rem, 8vw, 3.6rem); }
+#inicio .pd-aviso { margin-top: 22px; max-width: 52ch; font-size: 0.9rem; color: var(--creme-suave); }
+#inicio .pd-aviso strong { color: var(--creme); }
+/* WhatsRobô é programa de computador: sem celular, a janela ocupa a coluna inteira. */
+#inicio .pd-so-navegador { padding-bottom: 0; }
+
+/* Recursos: cartões com uma marca verde e o texto. */
+.pd-recursos { list-style: none; }
+.pd-recurso { display: flex; gap: 16px; align-items: flex-start; padding: 24px 22px; }
+.pd-recurso .pd-marca { flex: none; display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: var(--noite); color: var(--verde); }
+.pd-recurso .pd-marca svg { width: 18px; height: 18px; }
+.pd-recurso h3 { margin-bottom: 6px; }
+.pd-recurso p { color: var(--texto-suave); }
+
+/* Telas de computador (WhatsRobô): uma embaixo da outra, com legenda. */
+.pd-janelas { display: grid; gap: 32px; }
+.pd-janelas figure { margin: 0; }
+.pd-janelas img { width: 100%; height: auto; border-radius: var(--raio); border: 1px solid var(--borda-escura); box-shadow: 0 18px 40px rgba(0, 0, 0, .45); }
+.pd-janelas figcaption { display: flex; flex-direction: column; gap: 2px; padding-top: 14px; }
+.pd-janelas figcaption strong { font-family: var(--fonte-titulo); font-weight: 500; font-size: 1.1rem; }
+.pd-janelas figcaption span { font-size: 0.92rem; color: var(--creme-suave); }
+
+/* Chamada do fim da página. */
+.pd-chamada { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.pd-chamada .acoes { margin-top: 0; }
+@media (min-width: 720px) {
+  .pd-chamada { flex-direction: row; align-items: center; justify-content: space-between; }
+}
+
+/* Volta para a página inicial, acima do rodapé. */
+.pd-voltar { padding-top: 28px; padding-bottom: 28px; }
